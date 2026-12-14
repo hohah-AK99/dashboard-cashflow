@@ -1,0 +1,2795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Dashboard Cash Flow Arus Kas Toko Online — Shopee &amp; TikTok Shop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Carbon style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* 2. Shared semantic & foundation tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8a6200;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: var(--primary);
+
+      /* Dashboard type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Carbon Typography Helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-heading strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .helper-text {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Carbon Layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+    }
+
+    .masthead-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-xs);
+    }
+
+    .masthead-sub {
+      max-width: 68ch;
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Buttons (Carbon: square corners, left-aligned label, 40px/44px min touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-compact {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--error);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      font-size: 0.8125rem;
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      font-size: 0.8125rem;
+    }
+    .btn-edit-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      font-size: 0.8125rem;
+    }
+    .btn-edit-ghost:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Filter Bar & Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      margin-bottom: -1px;
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+    }
+
+    .hpp-toggle-wrap {
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+    }
+    .hpp-toggle-wrap.is-visible {
+      display: inline-flex;
+    }
+
+    /* KPI Strip (5 cards) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+    .kpi-tile.status-tile {
+      border-left: 3px solid var(--primary);
+    }
+    .kpi-tile.status-tile[data-health="healthy"] {
+      border-left-color: var(--positive);
+    }
+    .kpi-tile.status-tile[data-health="lag"] {
+      border-left-color: var(--warning);
+    }
+    .kpi-tile.status-tile[data-health="deficit"] {
+      border-left-color: var(--error);
+    }
+    .kpi-tile.status-tile[data-health="empty"] {
+      border-left-color: var(--outline);
+    }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+    .kpi-value.is-positive { color: var(--positive); }
+    .kpi-value.is-negative { color: var(--error); }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      width: fit-content;
+    }
+    .status-pill[data-health="healthy"] {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-pill[data-health="lag"] {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .status-pill[data-health="deficit"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .status-pill[data-health="empty"] {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    /* Notification / Info Strip */
+    .notice-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .notice-strip[data-tone="warning"] {
+      border-left-color: var(--warning);
+    }
+    .notice-strip[data-tone="positive"] {
+      border-left-color: var(--positive);
+    }
+    .notice-strip[data-tone="error"] {
+      border-left-color: var(--error);
+    }
+
+    /* Main Asymmetric Workspace: 4-col Form + 8-col Charts */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 4fr) minmax(0, 8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Inputs (Carbon underline inputs) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .field-input, .field-select {
+      height: 40px;
+      width: 100%;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      padding: 0 var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .layer .field-input, .layer .field-select {
+      background: var(--background);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .field-input:focus, .field-select:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+    .field-input.has-error {
+      border-bottom-color: var(--error);
+      box-shadow: inset 0 -1px 0 var(--error);
+    }
+    .field-input-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-section-block {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .form-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .form-preview {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-high);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+    }
+
+    .form-message {
+      font-size: 0.8125rem;
+      min-height: 1.25rem;
+      margin-top: var(--space-xs);
+    }
+    .form-message.is-error { color: var(--error); }
+    .form-message.is-success { color: var(--positive); }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .edit-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .edit-banner.is-visible {
+      display: flex;
+    }
+
+    /* Charts Column */
+    .charts-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .chart-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      position: relative;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      height: 300px;
+      background: var(--background);
+      padding: var(--space-sm);
+      border: var(--rule);
+    }
+    .chart-container-sm {
+      min-height: 220px;
+      height: 220px;
+    }
+
+    .chart-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-lg);
+      text-align: center;
+      background: var(--background);
+      color: var(--on-surface-variant);
+      z-index: 2;
+    }
+    .chart-empty.is-hidden {
+      display: none;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .breakdown-list {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule);
+    }
+    .breakdown-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* Transaction Table Section */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .table-toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--rule);
+      background: var(--background);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 0.875rem;
+    }
+    table.data-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: var(--rule);
+    }
+    table.data-table thead th.num,
+    table.data-table tbody td.num,
+    table.data-table tfoot td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.data-table tbody tr {
+      border-bottom: var(--rule);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.data-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    table.data-table tbody tr:hover {
+      background: var(--primary-container);
+    }
+    table.data-table tbody tr.is-editing-row {
+      background: var(--primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+    table.data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: middle;
+    }
+    table.data-table tfoot td {
+      background: var(--surface-container);
+      border-top: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+    }
+    .note-cell {
+      max-width: 180px;
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .actions-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+    }
+
+    .empty-state-box {
+      background: var(--surface-container);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Calculator & Escrow Logic Section (7 + 5 Asymmetric Grid) */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .preset-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--rule);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .preset-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .calc-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: var(--space-md);
+      align-items: end;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .calc-output-panel {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+      border-bottom: var(--indicator);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .calc-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+    }
+
+    /* Escrow Flow Step Schematic */
+    .flow-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: var(--rule);
+    }
+    .flow-step {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule);
+      align-items: start;
+    }
+    .flow-index {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .flow-step.is-lag .flow-index {
+      background: var(--primary);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    /* Responsive container & breakpoints */
+    .kpi-wrapper { container-type: inline-size; }
+    @container (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @container (max-width: 440px) {
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid,
+      .calc-grid,
+      .breakdown-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .form-two-col,
+      .calc-input-row,
+      .calc-breakdown-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tab-btn {
+        padding: var(--space-sm) var(--space-md);
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 1. Masthead -->
+    <header class="masthead">
+      <div>
+        <p class="label">Pemantauan Likuiditas Toko Online • Shopee &amp; TikTok Shop</p>
+        <h1 class="headline masthead-title">Dashboard <strong>Cash Flow &amp; Modal Kerja</strong></h1>
+        <p class="masthead-sub">
+          Catat pencairan bersih (<em>nett settlement</em>) dari Saldo Toko, pantau potongan biaya iklan harian dan biaya produksi gabungan, serta hitung dana cadangan untuk jeda pencairan escrow 5–12 hari.
+        </p>
+      </div>
+      <div class="masthead-actions">
+        <span class="sync-badge" id="storage-status-badge">
+          <i data-lucide="database" width="14" height="14" aria-hidden="true"></i>
+          <span id="storage-status-text">Tersimpan Otomatis</span>
+        </span>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="loadSampleDataset()">
+          <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+          <span>Muat Data Simulasi</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-export-csv" onclick="exportToCsv()">
+          <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+          <span>Ekspor CSV</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-compact" id="btn-reset-all" onclick="handleResetAll(this)">
+          <span>Hapus Semua</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Platform Tabs & Period Controls -->
+    <section aria-label="Filter Platform dan Periode">
+      <div class="filter-bar">
+        <div class="tabs" role="tablist" aria-label="Filter Platform Toko">
+          <button type="button" role="tab" class="tab-btn is-active" id="tab-all" aria-selected="true" onclick="setPlatformFilter('all')">
+            Gabungan (Total Toko)
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-shopee" aria-selected="false" onclick="setPlatformFilter('shopee')">
+            Khusus Shopee
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-tiktok" aria-selected="false" onclick="setPlatformFilter('tiktok')">
+            Khusus TikTok Shop
+          </button>
+        </div>
+
+        <div class="filter-controls">
+          <label class="hpp-toggle-wrap" id="hpp-allocation-wrap">
+            <input type="checkbox" id="chk-allocate-hpp" onchange="toggleHppAllocation(this.checked)">
+            <span>Alokasi HPP proporsional rasio pencairan</span>
+          </label>
+
+          <div class="field-group" style="min-width: 170px;">
+            <label for="period-filter" class="field-label">Rentang Waktu</label>
+            <select id="period-filter" class="field-select" onchange="setPeriodFilter(this.value)">
+              <option value="all">Semua Tanggal</option>
+              <option value="7">7 Hari Terakhir</option>
+              <option value="14">14 Hari Terakhir</option>
+              <option value="30">30 Hari Terakhir</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KPI Summary Cards -->
+    <section class="kpi-wrapper" aria-label="Ringkasan KPI Arus Kas">
+      <div class="kpi-grid">
+        <article class="kpi-tile key-tile">
+          <div>
+            <p class="label">Arus Kas Bersih (Net Cash Flow)</p>
+          </div>
+          <div class="kpi-value" id="kpi-net-value">Rp 0</div>
+          <div class="kpi-sub" id="kpi-net-sub">Inflow − (Biaya Iklan + Produksi)</div>
+        </article>
+
+        <article class="kpi-tile">
+          <div>
+            <p class="label">Total Pencairan Bersih (Inflow)</p>
+          </div>
+          <div class="kpi-value" id="kpi-inflow-value">Rp 0</div>
+          <div class="kpi-sub" id="kpi-inflow-sub">Shopee: Rp 0 • TikTok: Rp 0</div>
+        </article>
+
+        <article class="kpi-tile">
+          <div>
+            <p class="label">Total Biaya Iklan (Ad Spend)</p>
+          </div>
+          <div class="kpi-value" id="kpi-ads-value">Rp 0</div>
+          <div class="kpi-sub" id="kpi-ads-sub">Rasio terhadap pencairan: 0%</div>
+        </article>
+
+        <article class="kpi-tile">
+          <div>
+            <p class="label" id="kpi-hpp-label">Total Biaya Produksi / HPP</p>
+          </div>
+          <div class="kpi-value" id="kpi-hpp-value">Rp 0</div>
+          <div class="kpi-sub" id="kpi-hpp-sub">Gabungan seluruh produk &amp; kemasan</div>
+        </article>
+
+        <article class="kpi-tile status-tile" id="kpi-status-tile" data-health="empty">
+          <div>
+            <p class="label">Kesehatan Arus Kas</p>
+          </div>
+          <div class="status-pill" id="kpi-status-pill" data-health="empty">Belum Ada Data</div>
+          <div class="kpi-sub" id="kpi-status-sub">Catat transaksi harian pertama Anda atau muat data simulasi.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contextual Status / Platform Explanation Strip -->
+    <div class="notice-strip" id="context-notice" data-tone="info">
+      <span id="context-notice-text">Menampilkan data <strong>Gabungan (Total Toko)</strong>. Biaya Produksi / HPP dicatat sebagai total gabungan harian sesuai operasional gudang.</span>
+      <span class="label" id="context-notice-count">0 Transaksi</span>
+    </div>
+
+    <!-- 4. Asymmetric Workspace: Left Input Form (4) + Right Interactive Charts (8) -->
+    <section class="workspace-grid" aria-label="Form Input dan Grafik Arus Kas">
+      <!-- Left: Manual Input Form -->
+      <div class="layer" id="form-panel">
+        <div class="section-head">
+          <div>
+            <p class="label">Input Harian Manual</p>
+            <h2 class="section-heading" id="form-heading">Catat <strong>Transaksi Harian</strong></h2>
+          </div>
+        </div>
+
+        <div class="edit-banner" id="edit-mode-banner">
+          <span id="edit-mode-text">Mengedit data tanggal —</span>
+          <button type="button" class="btn btn-ghost btn-compact" onclick="cancelEdit()">Batal</button>
+        </div>
+
+        <form id="tx-form" onsubmit="handleFormSubmit(event)" novalidate>
+          <div class="field-group">
+            <label for="input-date" class="field-label">Tanggal Transaksi</label>
+            <input type="date" id="input-date" class="field-input field-input-mono" required oninput="updateFormPreview()">
+          </div>
+
+          <!-- Group 1: Nett Settlement -->
+          <div class="form-section-block">
+            <p class="subhead">1. Uang Masuk / Pencairan Saldo Toko (Nett)</p>
+            <p class="helper-text">Dana bersih yang cair dari Saldo Toko ke rekening bank setelah potongan biaya admin &amp; iklan.</p>
+            <div class="form-two-col">
+              <div class="field-group">
+                <label for="input-inflow-shopee" class="field-label">Pencairan Shopee (Rp)</label>
+                <input type="number" id="input-inflow-shopee" class="field-input field-input-mono" min="0" step="1000" value="0" oninput="updateFormPreview()">
+              </div>
+              <div class="field-group">
+                <label for="input-inflow-tiktok" class="field-label">Pencairan TikTok Shop (Rp)</label>
+                <input type="number" id="input-inflow-tiktok" class="field-input field-input-mono" min="0" step="1000" value="0" oninput="updateFormPreview()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 2: Daily Ad Spend -->
+          <div class="form-section-block">
+            <p class="subhead">2. Biaya Iklan Harian (Ad Spend)</p>
+            <p class="helper-text">Beban iklan harian yang terpotong langsung dari saldo iklan / saldo toko.</p>
+            <div class="form-two-col">
+              <div class="field-group">
+                <label for="input-ads-shopee" class="field-label">Iklan Shopee (Rp)</label>
+                <input type="number" id="input-ads-shopee" class="field-input field-input-mono" min="0" step="1000" value="0" oninput="updateFormPreview()">
+              </div>
+              <div class="field-group">
+                <label for="input-ads-tiktok" class="field-label">Iklan TikTok Shop (Rp)</label>
+                <input type="number" id="input-ads-tiktok" class="field-input field-input-mono" min="0" step="1000" value="0" oninput="updateFormPreview()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 3: Single Combined Production Cost -->
+          <div class="form-section-block">
+            <p class="subhead">3. Biaya Produksi / HPP Harian (Gabungan)</p>
+            <p class="helper-text">Satu input tunggal untuk total belanja bahan, produksi, dan pengemasan harian seluruh toko.</p>
+            <div class="field-group">
+              <label for="input-hpp-total" class="field-label">Total Biaya Produksi &amp; Kemasan Harian (Rp)</label>
+              <input type="number" id="input-hpp-total" class="field-input field-input-mono" min="0" step="1000" value="0" oninput="updateFormPreview()">
+            </div>
+          </div>
+
+          <!-- Group 4: Notes -->
+          <div class="form-section-block">
+            <div class="field-group">
+              <label for="input-note" class="field-label">Catatan Tambahan (Opsional)</label>
+              <input type="text" id="input-note" class="field-input" maxlength="120" placeholder="Misal: Restock bahan baku atau promo payday">
+            </div>
+          </div>
+
+          <!-- Live Preview -->
+          <div class="form-preview" aria-live="polite">
+            <span class="label">Pratinjau Arus Kas Hari Ini</span>
+            <span class="mono-num" id="preview-net" style="font-weight: 600;">Rp 0</span>
+            <span class="helper-text">Total Inflow: <strong class="mono-num" id="preview-inflow">Rp 0</strong></span>
+            <span class="helper-text" style="text-align: right;">Outflow: <strong class="mono-num" id="preview-outflow">Rp 0</strong></span>
+          </div>
+
+          <div class="form-message" id="form-feedback" role="status" aria-live="polite"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-submit-tx">
+              <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+              <span id="btn-submit-label">Simpan Transaksi</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-cancel-edit" onclick="cancelEdit()" style="display: none;">
+              <span>Batal Edit</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="resetFormFields()">
+              <span>Kosongkan Form</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Charts Column -->
+      <div class="charts-stack">
+        <!-- Chart 1: Daily Trend -->
+        <div class="chart-panel">
+          <div class="chart-header">
+            <div>
+              <h3 class="subhead">Tren Arus Kas Harian: Inflow Pencairan vs Outflow Biaya</h3>
+              <p class="label" style="margin-top: var(--space-xs);">Dalam Rupiah (IDR) • Diurutkan Kronologis</p>
+            </div>
+            <div class="chart-legend" id="trend-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>Pencairan Masuk</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-4);"></span>Biaya Iklan</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span>Biaya Produksi/HPP</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--on-surface);"></span>Arus Kas Bersih</span>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="trendChart" aria-label="Grafik Tren Arus Kas Harian"></canvas>
+            <div class="chart-empty" id="trend-chart-empty">
+              <p class="subhead">Belum Ada Data Tren Harian</p>
+              <p class="helper-text" style="max-width: 44ch;">Tambahkan transaksi harian melalui form di sebelah kiri atau klik “Muat Data Simulasi” untuk melihat perbandingan pencairan vs pengeluaran.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 2: Expense Breakdown -->
+        <div class="chart-panel">
+          <div class="chart-header">
+            <div>
+              <h3 class="subhead">Komposisi Pengeluaran Operasional</h3>
+              <p class="label" style="margin-top: var(--space-xs);" id="breakdown-subtitle">Iklan Shopee vs Iklan TikTok Shop vs Biaya Produksi / HPP</p>
+            </div>
+          </div>
+          <div class="breakdown-grid">
+            <div class="chart-container chart-container-sm">
+              <canvas id="breakdownChart" aria-label="Grafik Breakdown Komposisi Pengeluaran"></canvas>
+              <div class="chart-empty" id="breakdown-chart-empty">
+                <p class="helper-text">Komposisi pengeluaran akan muncul setelah ada transaksi biaya iklan atau produksi.</p>
+              </div>
+            </div>
+            <div class="breakdown-list" id="breakdown-summary">
+              <p class="label">Rincian Porsi Biaya</p>
+              <div class="breakdown-row">
+                <span class="legend-swatch" style="background: var(--data-1);"></span>
+                <span>Iklan Shopee</span>
+                <span class="mono-num" id="bd-shopee-val">Rp 0 (0%)</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="legend-swatch" style="background: var(--data-4);"></span>
+                <span>Iklan TikTok Shop</span>
+                <span class="mono-num" id="bd-tiktok-val">Rp 0 (0%)</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="legend-swatch" style="background: var(--data-2);"></span>
+                <span>Biaya Produksi / HPP</span>
+                <span class="mono-num" id="bd-hpp-val">Rp 0 (0%)</span>
+              </div>
+              <div class="breakdown-row" style="border-top: 1px solid var(--on-surface); padding-top: var(--space-xs); font-weight: 600;">
+                <span></span>
+                <span>Total Outflow</span>
+                <span class="mono-num" id="bd-total-val">Rp 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Daily Transaction History Table -->
+    <section aria-label="Tabel Riwayat Transaksi Harian">
+      <div class="section-head">
+        <div>
+          <p class="label">Buku Kas Operasional</p>
+          <h2 class="section-heading">Riwayat <strong>Transaksi Harian</strong></h2>
+        </div>
+        <div class="table-toolbar-left">
+          <div class="field-group" style="min-width: 210px;">
+            <label for="search-tx" class="field-label">Cari Tanggal / Catatan</label>
+            <input type="search" id="search-tx" class="field-input" placeholder="Ketik tanggal atau catatan…" oninput="renderAll()">
+          </div>
+          <div class="field-group" style="min-width: 185px;">
+            <label for="sort-tx" class="field-label">Urutkan</label>
+            <select id="sort-tx" class="field-select" onchange="renderAll()">
+              <option value="date-desc">Tanggal Terbaru</option>
+              <option value="date-asc">Tanggal Terlama</option>
+              <option value="net-desc">Arus Kas Tertinggi</option>
+              <option value="net-asc">Arus Kas Terendah</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state-box" id="table-empty-state">
+        <p class="subhead">Belum ada catatan arus kas yang tersimpan</p>
+        <p class="helper-text" style="max-width: 65ch;">
+          Mulai catat pencairan saldo toko dan biaya harian Anda pada form “Catat Transaksi Harian”, atau muat skenario simulasi 10 hari untuk menguji indikator <em>Working Capital Lag</em> dan grafik arus kas.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary btn-compact" onclick="focusTransactionForm()">
+            <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+            <span>Mulai Catat Hari Ini</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="loadSampleDataset()">
+            <span>Muat Data Simulasi 10 Hari</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Populated Table -->
+      <div class="table-scroll" id="table-wrapper" style="display: none;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th class="num" id="th-inflow-shopee">Pencairan Shopee</th>
+              <th class="num" id="th-inflow-tiktok">Pencairan TikTok</th>
+              <th class="num">Total Inflow</th>
+              <th class="num" id="th-ads-shopee">Iklan Shopee</th>
+              <th class="num" id="th-ads-tiktok">Iklan TikTok</th>
+              <th class="num" id="th-hpp">Produksi / HPP</th>
+              <th class="num">Arus Kas Bersih</th>
+              <th>Catatan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tx-table-body"></tbody>
+          <tfoot id="tx-table-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Working Capital Lag Calculator & Escrow Flow Guide -->
+    <section aria-label="Kalkulator Simulasi Modal Kerja">
+      <div class="section-head">
+        <div>
+          <p class="label">Perencanaan Likuiditas • Jeda Escrow 5–12 Hari</p>
+          <h2 class="section-heading">Kalkulator <strong>Simulasi Modal Kerja</strong> (<em>Working Capital Lag</em>)</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-sync-avg" onclick="applyHistoryAveragesToCalc()" disabled>
+          <i data-lucide="refresh-cw" width="15" height="15" aria-hidden="true"></i>
+          <span>Gunakan Rata-rata Riwayat</span>
+        </button>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Left: Calculator Controls & Live Result -->
+        <div class="layer">
+          <p class="label" style="margin-bottom: var(--space-xs);">Skenario Kecepatan Pencairan</p>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" id="preset-express" onclick="applyCalcPreset(5, 10)">Express Toko (Jeda 5 Hari • Buffer 10%)</button>
+            <button type="button" class="preset-btn is-active" id="preset-standard" onclick="applyCalcPreset(8, 15)">Standar Normal (Jeda 8 Hari • Buffer 15%)</button>
+            <button type="button" class="preset-btn" id="preset-promo" onclick="applyCalcPreset(12, 25)">Periode Promo / Padat (Jeda 12 Hari • Buffer 25%)</button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <!-- Input 1: HPP Harian -->
+            <div class="calc-input-row">
+              <div class="field-group">
+                <label for="slider-calc-hpp" class="field-label">Rata-rata Biaya Produksi / HPP Harian</label>
+                <input type="range" id="slider-calc-hpp" class="range-slider" min="0" max="15000000" step="100000" value="2500000" oninput="syncCalcHppFromSlider(this.value)">
+                <span class="helper-text">Acuan awal simulasi; geser atau isi angka sesuai rata-rata pengeluaran produksi/kemasan harian.</span>
+              </div>
+              <div class="field-group">
+                <label for="num-calc-hpp" class="field-label">Nominal (Rp)</label>
+                <input type="number" id="num-calc-hpp" class="field-input field-input-mono" min="0" max="100000000" step="50000" value="2500000" oninput="syncCalcHppFromNumber(this.value)">
+              </div>
+            </div>
+
+            <!-- Input 2: Iklan Harian -->
+            <div class="calc-input-row">
+              <div class="field-group">
+                <label for="slider-calc-ads" class="field-label">Rata-rata Biaya Iklan Harian (Shopee + TikTok)</label>
+                <input type="range" id="slider-calc-ads" class="range-slider" min="0" max="10000000" step="50000" value="850000" oninput="syncCalcAdsFromSlider(this.value)">
+                <span class="helper-text">Total budget iklan harian gabungan kedua platform yang memotong saldo toko.</span>
+              </div>
+              <div class="field-group">
+                <label for="num-calc-ads" class="field-label">Nominal (Rp)</label>
+                <input type="number" id="num-calc-ads" class="field-input field-input-mono" min="0" max="50000000" step="25000" value="850000" oninput="syncCalcAdsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <!-- Input 3: Jeda Hari -->
+            <div class="calc-input-row">
+              <div class="field-group">
+                <label for="slider-calc-days" class="field-label">Estimasi Jeda Pencairan Dana (Hari)</label>
+                <input type="range" id="slider-calc-days" class="range-slider" min="3" max="18" step="1" value="8" oninput="syncCalcDaysFromSlider(this.value)">
+                <span class="helper-text">Rentang rata-rata industri: <strong>5–12 hari</strong> dari produksi/pengiriman hingga pencairan masuk bank.</span>
+              </div>
+              <div class="field-group">
+                <label for="num-calc-days" class="field-label">Durasi (Hari)</label>
+                <input type="number" id="num-calc-days" class="field-input field-input-mono" min="1" max="30" step="1" value="8" oninput="syncCalcDaysFromNumber(this.value)">
+              </div>
+            </div>
+
+            <!-- Input 4: Buffer -->
+            <div class="calc-input-row" style="border-bottom: 0; padding-bottom: 0;">
+              <div class="field-group">
+                <label for="slider-calc-buffer" class="field-label">Buffer Keamanan Lonjakan Order / Retur (%)</label>
+                <input type="range" id="slider-calc-buffer" class="range-slider" min="0" max="50" step="5" value="15" oninput="syncCalcBufferFromSlider(this.value)">
+                <span class="helper-text">Cadangan ekstra untuk promo kampanye bulanan atau penundaan konfirmasi pembeli.</span>
+              </div>
+              <div class="field-group">
+                <label for="num-calc-buffer" class="field-label">Buffer (%)</label>
+                <input type="number" id="num-calc-buffer" class="field-input field-input-mono" min="0" max="100" step="1" value="15" oninput="syncCalcBufferFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Result Panel -->
+          <div class="calc-output-panel" aria-live="polite">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+              <div>
+                <p class="label">Estimasi Dana Cadangan Modal Kerja Dibutuhkan</p>
+                <div class="mono-num" id="calc-total-reserve" style="font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 300; margin-top: var(--space-xs);">Rp 30.820.000</div>
+              </div>
+              <span class="status-pill" id="calc-lag-badge" data-health="healthy">Rentang Normal (5–12 Hari)</span>
+            </div>
+
+            <div class="calc-breakdown-grid">
+              <div>
+                <p class="label">Outflow Harian</p>
+                <div class="mono-num" id="calc-daily-outflow" style="font-weight: 600;">Rp 3.350.000</div>
+              </div>
+              <div>
+                <p class="label">Modal Pokok Jeda</p>
+                <div class="mono-num" id="calc-base-working" style="font-weight: 600;">Rp 26.800.000</div>
+              </div>
+              <div>
+                <p class="label">Dana Buffer</p>
+                <div class="mono-num" id="calc-buffer-amount" style="font-weight: 600;">Rp 4.020.000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Escrow Cycle Logic Schematic -->
+        <div class="layer">
+          <p class="label">Referensi Mekanisme</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Alur Siklus Escrow &amp; Pencairan Dana</h3>
+          <p class="helper-text" style="margin-bottom: var(--space-md);">
+            Dana penjualan tertahan sementara di rekening escrow platform. Jam hitung pencairan baru dimulai saat pembeli mengonfirmasi pesanan selesai, menciptakan jeda modal kerja rata-rata 5–12 hari.
+          </p>
+
+          <div class="flow-list">
+            <div class="flow-step">
+              <div class="flow-index">01</div>
+              <div>
+                <div style="font-weight: 600;">Biaya Produksi &amp; Iklan Hari Ini</div>
+                <p class="helper-text">Kas keluar langsung untuk HPP/kemasan dan pemotongan saldo iklan Shopee/TikTok.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-index">02</div>
+              <div>
+                <div style="font-weight: 600;">Pengiriman &amp; Transit Ekspedisi</div>
+                <p class="helper-text">Durasi pengiriman paket (2–5 hari) sebelum paket tiba di tangan pembeli.</p>
+              </div>
+            </div>
+            <div class="flow-step is-lag">
+              <div class="flow-index">03</div>
+              <div>
+                <div style="font-weight: 600;">Pesanan Selesai (Clock Escrow Mulai)</div>
+                <p class="helper-text">Dana masuk ke Saldo Toko dalam 1–7 hari sesuai status performa toko (Express/Standard).</p>
+              </div>
+            </div>
+            <div class="flow-step is-lag">
+              <div class="flow-index">04</div>
+              <div>
+                <div style="font-weight: 600;">Masuk Saldo Toko (Nett Settlement)</div>
+                <p class="helper-text">Nilai sudah bersih setelah pemotongan biaya iklan (<em>Direct Wallet Deduction</em>) dan komisi.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-index">05</div>
+              <div>
+                <div style="font-weight: 600;">Penarikan ke Rekening Bank Operasional</div>
+                <p class="helper-text">Menjadi <strong>Inflow</strong> riil di dashboard ini untuk menutup siklus modal kerja berikutnya.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Sumber metodologi: Laporan Riset Panduan &amp; Skema Cash Flow Toko Online (Shopee &amp; TikTok Shop).</span>
+      <span class="mono-num">Formula: Arus Kas Bersih = Pencairan Masuk − (Biaya Iklan + Biaya Produksi/HPP)</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // --- State ---
+    var appState = {
+      transactions: [],
+      platformFilter: 'all',
+      periodFilter: 'all',
+      allocateHppInPlatform: false,
+      calcParams: {
+        hppHarian: 2500000,
+        iklanHarian: 850000,
+        jedaHari: 8,
+        bufferPersen: 15
+      }
+    };
+
+    var editingId = null;
+    var trendChartInstance = null;
+    var breakdownChartInstance = null;
+    var deleteArmTimers = {};
+
+    // --- Formatting Helpers ---
+    function formatRupiah(amount) {
+      var val = Math.round(Number(amount) || 0);
+      var prefix = val < 0 ? '-Rp ' : 'Rp ';
+      return prefix + Math.abs(val).toLocaleString('id-ID');
+    }
+
+    function formatDateId(isoDate) {
+      if (!isoDate) return '-';
+      var parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      var mIdx = parseInt(parts[1], 10) - 1;
+      var mName = months[mIdx] || parts[1];
+      return parts[2] + ' ' + mName + ' ' + parts[0];
+    }
+
+    function formatShortDateId(isoDate) {
+      if (!isoDate) return '-';
+      var parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return parts[2] + '/' + parts[1];
+    }
+
+    function getTodayIso() {
+      var d = new Date();
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // --- Persistence via notebookAppApi ---
+    async function saveAppState() {
+      var badgeText = document.getElementById('storage-status-text');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            transactions: appState.transactions,
+            platformFilter: appState.platformFilter,
+            periodFilter: appState.periodFilter,
+            allocateHppInPlatform: appState.allocateHppInPlatform,
+            calcParams: appState.calcParams
+          });
+          if (badgeText) badgeText.textContent = 'Tersimpan Otomatis';
+        }
+      } catch (err) {
+        if (badgeText) badgeText.textContent = 'Gagal Menyimpan';
+      }
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.transactions)) {
+              appState.transactions = saved.transactions;
+            }
+            if (saved.platformFilter === 'all' || saved.platformFilter === 'shopee' || saved.platformFilter === 'tiktok') {
+              appState.platformFilter = saved.platformFilter;
+            }
+            if (saved.periodFilter) {
+              appState.periodFilter = String(saved.periodFilter);
+            }
+            if (typeof saved.allocateHppInPlatform === 'boolean') {
+              appState.allocateHppInPlatform = saved.allocateHppInPlatform;
+            }
+            if (saved.calcParams && typeof saved.calcParams === 'object') {
+              appState.calcParams = {
+                hppHarian: Number(saved.calcParams.hppHarian) >= 0 ? Number(saved.calcParams.hppHarian) : 2500000,
+                iklanHarian: Number(saved.calcParams.iklanHarian) >= 0 ? Number(saved.calcParams.iklanHarian) : 850000,
+                jedaHari: Number(saved.calcParams.jedaHari) >= 1 ? Number(saved.calcParams.jedaHari) : 8,
+                bufferPersen: Number(saved.calcParams.bufferPersen) >= 0 ? Number(saved.calcParams.bufferPersen) : 15
+              };
+            }
+          }
+        }
+      } catch (err) {
+        // Proceed cleanly with default state
+      }
+    }
+
+    // --- Core Cash Flow Calculation Logic ---
+    function getFilteredByPeriod(txList) {
+      if (appState.periodFilter === 'all' || txList.length === 0) {
+        return txList.slice();
+      }
+      var days = parseInt(appState.periodFilter, 10);
+      if (isNaN(days) || days <= 0) return txList.slice();
+
+      var sortedDates = txList.map(function (t) { return t.date; }).sort();
+      var latestIso = sortedDates[sortedDates.length - 1];
+      var latestDate = new Date(latestIso + 'T00:00:00');
+      var cutoff = new Date(latestDate.getTime() - (days - 1) * 86400000);
+
+      return txList.filter(function (t) {
+        var d = new Date(t.date + 'T00:00:00');
+        return d >= cutoff;
+      });
+    }
+
+    function computeRowMetrics(tx) {
+      var p = appState.platformFilter;
+      var inflowShopee = Number(tx.inflowShopee) || 0;
+      var inflowTiktok = Number(tx.inflowTiktok) || 0;
+      var adsShopee = Number(tx.adsShopee) || 0;
+      var adsTiktok = Number(tx.adsTiktok) || 0;
+      var hppTotal = Number(tx.hppTotal) || 0;
+
+      var inflow = 0;
+      var ads = 0;
+      var hpp = 0;
+
+      if (p === 'all') {
+        inflow = inflowShopee + inflowTiktok;
+        ads = adsShopee + adsTiktok;
+        hpp = hppTotal;
+      } else if (p === 'shopee') {
+        inflow = inflowShopee;
+        ads = adsShopee;
+        if (appState.allocateHppInPlatform) {
+          var totalInf = inflowShopee + inflowTiktok;
+          hpp = totalInf > 0 ? Math.round(hppTotal * (inflowShopee / totalInf)) : Math.round(hppTotal * 0.5);
+        } else {
+          hpp = 0;
+        }
+      } else if (p === 'tiktok') {
+        inflow = inflowTiktok;
+        ads = adsTiktok;
+        if (appState.allocateHppInPlatform) {
+          var totalInf2 = inflowShopee + inflowTiktok;
+          hpp = totalInf2 > 0 ? Math.round(hppTotal * (inflowTiktok / totalInf2)) : Math.round(hppTotal * 0.5);
+        } else {
+          hpp = 0;
+        }
+      }
+
+      var outflow = ads + hpp;
+      var net = inflow - outflow;
+      return {
+        inflowShopee: inflowShopee,
+        inflowTiktok: inflowTiktok,
+        adsShopee: adsShopee,
+        adsTiktok: adsTiktok,
+        hppTotal: hppTotal,
+        inflow: inflow,
+        ads: ads,
+        hpp: hpp,
+        outflow: outflow,
+        net: net
+      };
+    }
+
+    function evaluateHealthStatus(chronologicalRows) {
+      if (chronologicalRows.length === 0) {
+        return {
+          code: 'empty',
+          label: 'Belum Ada Data',
+          sub: 'Catat transaksi harian pertama Anda atau muat data simulasi.',
+          consecutiveDeficitDays: 0
+        };
+      }
+
+      var totalInflow = 0;
+      var totalOutflow = 0;
+      var maxConsecutiveDeficit = 0;
+      var currentStreak = 0;
+
+      chronologicalRows.forEach(function (r) {
+        totalInflow += r.metrics.inflow;
+        totalOutflow += r.metrics.outflow;
+        if (r.metrics.outflow > r.metrics.inflow) {
+          currentStreak += 1;
+          if (currentStreak > maxConsecutiveDeficit) {
+            maxConsecutiveDeficit = currentStreak;
+          }
+        } else {
+          currentStreak = 0;
+        }
+      });
+
+      var netTotal = totalInflow - totalOutflow;
+      var recentStreak = currentStreak;
+
+      if (netTotal < 0 && (recentStreak >= 3 || maxConsecutiveDeficit >= 3)) {
+        return {
+          code: 'deficit',
+          label: 'Defisit Likuiditas',
+          sub: 'Outflow melampaui Inflow selama ' + Math.max(recentStreak, maxConsecutiveDeficit) + ' hari berturut-turut; siapkan dana cadangan atau rem biaya iklan.',
+          consecutiveDeficitDays: recentStreak
+        };
+      }
+
+      if (netTotal < 0) {
+        return {
+          code: 'deficit',
+          label: 'Defisit Arus Kas',
+          sub: 'Total pengeluaran melebihi pencairan bersih sebesar ' + formatRupiah(Math.abs(netTotal)) + ' pada periode ini.',
+          consecutiveDeficitDays: recentStreak
+        };
+      }
+
+      if (recentStreak >= 2 || maxConsecutiveDeficit >= 2) {
+        return {
+          code: 'lag',
+          label: 'Peringatan Working Capital Lag',
+          sub: 'Arus kas kumulatif masih positif, namun terdapat ' + Math.max(recentStreak, maxConsecutiveDeficit) + ' hari berturut-turut Outflow > Inflow akibat jeda escrow.',
+          consecutiveDeficitDays: recentStreak
+        };
+      }
+
+      return {
+        code: 'healthy',
+        label: 'Sehat & Likuid',
+        sub: 'Pencairan bersih mampu menutup beban iklan dan produksi harian secara berkelanjutan.',
+        consecutiveDeficitDays: recentStreak
+      };
+    }
+
+    // --- Filter & Control Handlers (Hoisted function declarations) ---
+    function setPlatformFilter(platform) {
+      appState.platformFilter = platform;
+      saveAppState();
+      renderAll();
+    }
+
+    function setPeriodFilter(period) {
+      appState.periodFilter = period;
+      saveAppState();
+      renderAll();
+    }
+
+    function toggleHppAllocation(checked) {
+      appState.allocateHppInPlatform = Boolean(checked);
+      saveAppState();
+      renderAll();
+    }
+
+    function focusTransactionForm() {
+      var el = document.getElementById('input-inflow-shopee');
+      var panel = document.getElementById('form-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el) el.focus();
+    }
+
+    // --- Form Handling ---
+    function updateFormPreview() {
+      var inS = Math.max(0, Number(document.getElementById('input-inflow-shopee') ? document.getElementById('input-inflow-shopee').value : 0) || 0);
+      var inT = Math.max(0, Number(document.getElementById('input-inflow-tiktok') ? document.getElementById('input-inflow-tiktok').value : 0) || 0);
+      var adS = Math.max(0, Number(document.getElementById('input-ads-shopee') ? document.getElementById('input-ads-shopee').value : 0) || 0);
+      var adT = Math.max(0, Number(document.getElementById('input-ads-tiktok') ? document.getElementById('input-ads-tiktok').value : 0) || 0);
+      var hpp = Math.max(0, Number(document.getElementById('input-hpp-total') ? document.getElementById('input-hpp-total').value : 0) || 0);
+
+      var inflow = inS + inT;
+      var outflow = adS + adT + hpp;
+      var net = inflow - outflow;
+
+      var prevInflow = document.getElementById('preview-inflow');
+      var prevOutflow = document.getElementById('preview-outflow');
+      var prevNet = document.getElementById('preview-net');
+
+      if (prevInflow) prevInflow.textContent = formatRupiah(inflow);
+      if (prevOutflow) prevOutflow.textContent = formatRupiah(outflow);
+      if (prevNet) {
+        prevNet.textContent = formatRupiah(net);
+        prevNet.style.color = net > 0 ? getCssToken('--positive') : (net < 0 ? getCssToken('--error') : getCssToken('--on-surface'));
+      }
+    }
+
+    function setFormFeedback(message, isError) {
+      var fb = document.getElementById('form-feedback');
+      if (!fb) return;
+      fb.textContent = message;
+      fb.className = 'form-message ' + (isError ? 'is-error' : 'is-success');
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      var dateEl = document.getElementById('input-date');
+      var inSEl = document.getElementById('input-inflow-shopee');
+      var inTEl = document.getElementById('input-inflow-tiktok');
+      var adSEl = document.getElementById('input-ads-shopee');
+      var adTEl = document.getElementById('input-ads-tiktok');
+      var hppEl = document.getElementById('input-hpp-total');
+      var noteEl = document.getElementById('input-note');
+
+      if (!dateEl || !inSEl || !inTEl || !adSEl || !adTEl || !hppEl || !noteEl) return;
+
+      var dateVal = dateEl.value;
+      if (!dateVal) {
+        dateEl.classList.add('has-error');
+        setFormFeedback('Tanggal transaksi wajib diisi sebelum menyimpan.', true);
+        dateEl.focus();
+        return;
+      }
+      dateEl.classList.remove('has-error');
+
+      var inflowShopee = Math.max(0, Number(inSEl.value) || 0);
+      var inflowTiktok = Math.max(0, Number(inTEl.value) || 0);
+      var adsShopee = Math.max(0, Number(adSEl.value) || 0);
+      var adsTiktok = Math.max(0, Number(adTEl.value) || 0);
+      var hppTotal = Math.max(0, Number(hppEl.value) || 0);
+      var note = noteEl.value.trim();
+
+      if (inflowShopee + inflowTiktok + adsShopee + adsTiktok + hppTotal === 0) {
+        setFormFeedback('Isi minimal satu nominal uang masuk atau biaya harian (tidak boleh semuanya Rp 0).', true);
+        return;
+      }
+
+      if (editingId) {
+        var idx = appState.transactions.findIndex(function (t) { return t.id === editingId; });
+        if (idx !== -1) {
+          appState.transactions[idx] = {
+            id: editingId,
+            date: dateVal,
+            inflowShopee: inflowShopee,
+            inflowTiktok: inflowTiktok,
+            adsShopee: adsShopee,
+            adsTiktok: adsTiktok,
+            hppTotal: hppTotal,
+            note: note
+          };
+          setFormFeedback('Perubahan transaksi tanggal ' + formatDateId(dateVal) + ' berhasil disimpan.', false);
+        }
+        cancelEdit(true);
+      } else {
+        var newId = 'tx_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        appState.transactions.push({
+          id: newId,
+          date: dateVal,
+          inflowShopee: inflowShopee,
+          inflowTiktok: inflowTiktok,
+          adsShopee: adsShopee,
+          adsTiktok: adsTiktok,
+          hppTotal: hppTotal,
+          note: note
+        });
+        setFormFeedback('Transaksi tanggal ' + formatDateId(dateVal) + ' berhasil ditambahkan.', false);
+        resetFormFields(true);
+      }
+
+      saveAppState();
+      renderAll();
+    }
+
+    function resetFormFields(keepFeedback) {
+      var dateEl = document.getElementById('input-date');
+      var inSEl = document.getElementById('input-inflow-shopee');
+      var inTEl = document.getElementById('input-inflow-tiktok');
+      var adSEl = document.getElementById('input-ads-shopee');
+      var adTEl = document.getElementById('input-ads-tiktok');
+      var hppEl = document.getElementById('input-hpp-total');
+      var noteEl = document.getElementById('input-note');
+
+      if (dateEl) {
+        dateEl.value = getTodayIso();
+        dateEl.classList.remove('has-error');
+      }
+      if (inSEl) inSEl.value = 0;
+      if (inTEl) inTEl.value = 0;
+      if (adSEl) adSEl.value = 0;
+      if (adTEl) adTEl.value = 0;
+      if (hppEl) hppEl.value = 0;
+      if (noteEl) noteEl.value = '';
+
+      if (!keepFeedback) {
+        setFormFeedback('', false);
+      }
+      updateFormPreview();
+    }
+
+    function startEditTransaction(id) {
+      var tx = appState.transactions.find(function (t) { return t.id === id; });
+      if (!tx) return;
+
+      editingId = id;
+      var dateEl = document.getElementById('input-date');
+      var inSEl = document.getElementById('input-inflow-shopee');
+      var inTEl = document.getElementById('input-inflow-tiktok');
+      var adSEl = document.getElementById('input-ads-shopee');
+      var adTEl = document.getElementById('input-ads-tiktok');
+      var hppEl = document.getElementById('input-hpp-total');
+      var noteEl = document.getElementById('input-note');
+
+      if (dateEl) dateEl.value = tx.date;
+      if (inSEl) inSEl.value = tx.inflowShopee;
+      if (inTEl) inTEl.value = tx.inflowTiktok;
+      if (adSEl) adSEl.value = tx.adsShopee;
+      if (adTEl) adTEl.value = tx.adsTiktok;
+      if (hppEl) hppEl.value = tx.hppTotal;
+      if (noteEl) noteEl.value = tx.note || '';
+
+      var banner = document.getElementById('edit-mode-banner');
+      var bannerText = document.getElementById('edit-mode-text');
+      var heading = document.getElementById('form-heading');
+      var submitLabel = document.getElementById('btn-submit-label');
+      var cancelBtn = document.getElementById('btn-cancel-edit');
+
+      if (banner) banner.classList.add('is-visible');
+      if (bannerText) bannerText.textContent = 'Mengedit transaksi tanggal ' + formatDateId(tx.date);
+      if (heading) heading.innerHTML = 'Edit <strong>Transaksi Harian</strong>';
+      if (submitLabel) submitLabel.textContent = 'Simpan Perubahan';
+      if (cancelBtn) cancelBtn.style.display = 'inline-flex';
+
+      setFormFeedback('', false);
+      updateFormPreview();
+      renderTable();
+
+      var panel = document.getElementById('form-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function cancelEdit(keepFeedback) {
+      editingId = null;
+      var banner = document.getElementById('edit-mode-banner');
+      var heading = document.getElementById('form-heading');
+      var submitLabel = document.getElementById('btn-submit-label');
+      var cancelBtn = document.getElementById('btn-cancel-edit');
+
+      if (banner) banner.classList.remove('is-visible');
+      if (heading) heading.innerHTML = 'Catat <strong>Transaksi Harian</strong>';
+      if (submitLabel) submitLabel.textContent = 'Simpan Transaksi';
+      if (cancelBtn) cancelBtn.style.display = 'none';
+
+      resetFormFields(keepFeedback);
+      renderTable();
+    }
+
+    function handleDeleteRow(id, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.className = 'btn btn-danger-armed';
+        btn.textContent = 'Konfirmasi Hapus?';
+        if (deleteArmTimers[id]) clearTimeout(deleteArmTimers[id]);
+        deleteArmTimers[id] = setTimeout(function () {
+          if (btn && btn.isConnected) {
+            btn.dataset.armed = 'false';
+            btn.className = 'btn btn-danger-ghost';
+            btn.textContent = 'Hapus';
+          }
+        }, 3200);
+        return;
+      }
+
+      if (deleteArmTimers[id]) clearTimeout(deleteArmTimers[id]);
+      appState.transactions = appState.transactions.filter(function (t) { return t.id !== id; });
+      if (editingId === id) {
+        cancelEdit();
+      }
+      saveAppState();
+      renderAll();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (appState.transactions.length === 0) return;
+
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.style.color = getCssToken('--error');
+        btn.innerHTML = '<span>Klik Lagi untuk Kosongkan</span>';
+        setTimeout(function () {
+          if (btn && btn.isConnected) {
+            btn.dataset.armed = 'false';
+            btn.style.color = '';
+            btn.innerHTML = '<span>Hapus Semua</span>';
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.style.color = '';
+      btn.innerHTML = '<span>Hapus Semua</span>';
+      appState.transactions = [];
+      cancelEdit();
+      saveAppState();
+      renderAll();
+    }
+
+    // --- Sample Simulation Dataset (Explicit User Action Only) ---
+    function loadSampleDataset() {
+      var baseDate = new Date();
+      function daysAgoIso(n) {
+        var d = new Date(baseDate.getTime() - n * 86400000);
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      appState.transactions = [
+        { id: 'sim_1', date: daysAgoIso(9), inflowShopee: 2450000, inflowTiktok: 1350000, adsShopee: 420000, adsTiktok: 380000, hppTotal: 2600000, note: `Awal bulan - pencairan standar` },
+        { id: 'sim_2', date: daysAgoIso(8), inflowShopee: 1850000, inflowTiktok: 1120000, adsShopee: 520000, adsTiktok: 450000, hppTotal: 2950000, note: `Belanja kemasan & scale-up iklan` },
+        { id: 'sim_3', date: daysAgoIso(7), inflowShopee: 1620000, inflowTiktok: 980000, adsShopee: 580000, adsTiktok: 510000, hppTotal: 3100000, note: `Jeda escrow paket kampanye mulai terasa` },
+        { id: 'sim_4', date: daysAgoIso(6), inflowShopee: 2150000, inflowTiktok: 1640000, adsShopee: 490000, adsTiktok: 440000, hppTotal: 2450000, note: `Order TikTok mulai cair bertahap` },
+        { id: 'sim_5', date: daysAgoIso(5), inflowShopee: 3180000, inflowTiktok: 1920000, adsShopee: 460000, adsTiktok: 410000, hppTotal: 2300000, note: `Pencairan batch besar Shopee` },
+        { id: 'sim_6', date: daysAgoIso(4), inflowShopee: 2890000, inflowTiktok: 2150000, adsShopee: 450000, adsTiktok: 430000, hppTotal: 2550000, note: `Live streaming TikTok performa stabil` },
+        { id: 'sim_7', date: daysAgoIso(3), inflowShopee: 1940000, inflowTiktok: 1480000, adsShopee: 530000, adsTiktok: 470000, hppTotal: 2800000, note: `Restock bahan baku mingguan` },
+        { id: 'sim_8', date: daysAgoIso(2), inflowShopee: 2760000, inflowTiktok: 2240000, adsShopee: 480000, adsTiktok: 420000, hppTotal: 2350000, note: `Settlement Express Shopee` },
+        { id: 'sim_9', date: daysAgoIso(1), inflowShopee: 3420000, inflowTiktok: 2580000, adsShopee: 510000, adsTiktok: 460000, hppTotal: 2650000, note: `Pencairan puncak pasca pengiriman` },
+        { id: 'sim_10', date: daysAgoIso(0), inflowShopee: 3050000, inflowTiktok: 2310000, adsShopee: 470000, adsTiktok: 430000, hppTotal: 2400000, note: `Arus kas harian kembali sehat` }
+      ];
+
+      setFormFeedback('Data simulasi 10 hari berhasil dimuat. Anda dapat mengedit, menambah, atau menghapus baris.', false);
+      saveAppState();
+      renderAll();
+    }
+
+    // --- Export CSV ---
+    function exportToCsv() {
+      if (appState.transactions.length === 0) {
+        setFormFeedback('Belum ada data transaksi untuk diekspor ke CSV.', true);
+        return;
+      }
+
+      var sorted = appState.transactions.slice().sort(function (a, b) {
+        return a.date.localeCompare(b.date);
+      });
+
+      var headers = [
+        'Tanggal',
+        'Pencairan Shopee (Rp)',
+        'Pencairan TikTok Shop (Rp)',
+        'Total Inflow (Rp)',
+        'Iklan Shopee (Rp)',
+        'Iklan TikTok Shop (Rp)',
+        'Biaya Produksi / HPP (Rp)',
+        'Total Outflow (Rp)',
+        'Arus Kas Bersih (Rp)',
+        'Catatan'
+      ];
+
+      var lines = [headers.join(',')];
+      sorted.forEach(function (tx) {
+        var inflow = (Number(tx.inflowShopee) || 0) + (Number(tx.inflowTiktok) || 0);
+        var outflow = (Number(tx.adsShopee) || 0) + (Number(tx.adsTiktok) || 0) + (Number(tx.hppTotal) || 0);
+        var net = inflow - outflow;
+        var cleanNote = String(tx.note || '').replace(/"/g, '""');
+        lines.push([
+          tx.date,
+          tx.inflowShopee || 0,
+          tx.inflowTiktok || 0,
+          inflow,
+          tx.adsShopee || 0,
+          tx.adsTiktok || 0,
+          tx.hppTotal || 0,
+          outflow,
+          net,
+          '"' + cleanNote + '"'
+        ].join(','));
+      });
+
+      var csvContent = lines.join('\n');
+      var fileName = 'cashflow-shopee-tiktok-' + getTodayIso() + '.csv';
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: fileName
+        });
+      } else {
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // --- Working Capital Lag Calculator (Dedicated Slider/Number Handlers) ---
+    function syncCalcHppFromSlider(val) {
+      var n = Math.max(0, Number(val) || 0);
+      var numEl = document.getElementById('num-calc-hpp');
+      if (numEl) numEl.value = n;
+      appState.calcParams.hppHarian = n;
+      updateCalculatorView();
+      saveAppState();
+    }
+    function syncCalcHppFromNumber(val) {
+      var n = Math.max(0, Number(val) || 0);
+      var sliderEl = document.getElementById('slider-calc-hpp');
+      if (sliderEl) sliderEl.value = Math.min(Number(sliderEl.max) || 15000000, n);
+      appState.calcParams.hppHarian = n;
+      updateCalculatorView();
+      saveAppState();
+    }
+
+    function syncCalcAdsFromSlider(val) {
+      var n = Math.max(0, Number(val) || 0);
+      var numEl = document.getElementById('num-calc-ads');
+      if (numEl) numEl.value = n;
+      appState.calcParams.iklanHarian = n;
+      updateCalculatorView();
+      saveAppState();
+    }
+    function syncCalcAdsFromNumber(val) {
+      var n = Math.max(0, Number(val) || 0);
+      var sliderEl = document.getElementById('slider-calc-ads');
+      if (sliderEl) sliderEl.value = Math.min(Number(sliderEl.max) || 10000000, n);
+      appState.calcParams.iklanHarian = n;
+      updateCalculatorView();
+      saveAppState();
+    }
+
+    function syncCalcDaysFromSlider(val) {
+      var n = Math.max(1, Number(val) || 8);
+      var numEl = document.getElementById('num-calc-days');
+      if (numEl) numEl.value = n;
+      appState.calcParams.jedaHari = n;
+      updateCalculatorView();
+      saveAppState();
+    }
+    function syncCalcDaysFromNumber(val) {
+      var n = Math.max(1, Math.min(30, Number(val) || 1));
+      var sliderEl = document.getElementById('slider-calc-days');
+      if (sliderEl) sliderEl.value = Math.min(Number(sliderEl.max) || 18, Math.max(Number(sliderEl.min) || 3, n));
+      appState.calcParams.jedaHari = n;
+      updateCalculatorView();
+      saveAppState();
+    }
+
+    function syncCalcBufferFromSlider(val) {
+      var n = Math.max(0, Number(val) || 0);
+      var numEl = document.getElementById('num-calc-buffer');
+      if (numEl) numEl.value = n;
+      appState.calcParams.bufferPersen = n;
+      updateCalculatorView();
+      saveAppState();
+    }
+    function syncCalcBufferFromNumber(val) {
+      var n = Math.max(0, Math.min(100, Number(val) || 0));
+      var sliderEl = document.getElementById('slider-calc-buffer');
+      if (sliderEl) sliderEl.value = Math.min(Number(sliderEl.max) || 50, n);
+      appState.calcParams.bufferPersen = n;
+      updateCalculatorView();
+      saveAppState();
+    }
+
+    function applyCalcPreset(days, buffer) {
+      appState.calcParams.jedaHari = days;
+      appState.calcParams.bufferPersen = buffer;
+      hydrateCalculatorInputs();
+      updateCalculatorView();
+      saveAppState();
+    }
+
+    function applyHistoryAveragesToCalc() {
+      if (appState.transactions.length === 0) return;
+      var count = appState.transactions.length;
+      var totalHpp = 0;
+      var totalAds = 0;
+      appState.transactions.forEach(function (tx) {
+        totalHpp += Number(tx.hppTotal) || 0;
+        totalAds += (Number(tx.adsShopee) || 0) + (Number(tx.adsTiktok) || 0);
+      });
+      appState.calcParams.hppHarian = Math.round(totalHpp / count);
+      appState.calcParams.iklanHarian = Math.round(totalAds / count);
+      hydrateCalculatorInputs();
+      updateCalculatorView();
+      saveAppState();
+    }
+
+    function hydrateCalculatorInputs() {
+      var p = appState.calcParams;
+      var sHpp = document.getElementById('slider-calc-hpp');
+      var nHpp = document.getElementById('num-calc-hpp');
+      var sAds = document.getElementById('slider-calc-ads');
+      var nAds = document.getElementById('num-calc-ads');
+      var sDays = document.getElementById('slider-calc-days');
+      var nDays = document.getElementById('num-calc-days');
+      var sBuf = document.getElementById('slider-calc-buffer');
+      var nBuf = document.getElementById('num-calc-buffer');
+
+      if (sHpp) sHpp.value = Math.min(Number(sHpp.max) || 15000000, p.hppHarian);
+      if (nHpp) nHpp.value = p.hppHarian;
+      if (sAds) sAds.value = Math.min(Number(sAds.max) || 10000000, p.iklanHarian);
+      if (nAds) nAds.value = p.iklanHarian;
+      if (sDays) sDays.value = Math.min(Number(sDays.max) || 18, Math.max(Number(sDays.min) || 3, p.jedaHari));
+      if (nDays) nDays.value = p.jedaHari;
+      if (sBuf) sBuf.value = Math.min(Number(sBuf.max) || 50, p.bufferPersen);
+      if (nBuf) nBuf.value = p.bufferPersen;
+    }
+
+    function updateCalculatorView() {
+      var p = appState.calcParams;
+      var dailyOutflow = p.hppHarian + p.iklanHarian;
+      var baseWorking = dailyOutflow * p.jedaHari;
+      var bufferAmount = Math.round(baseWorking * (p.bufferPersen / 100));
+      var totalReserve = baseWorking + bufferAmount;
+
+      var elReserve = document.getElementById('calc-total-reserve');
+      var elDaily = document.getElementById('calc-daily-outflow');
+      var elBase = document.getElementById('calc-base-working');
+      var elBuf = document.getElementById('calc-buffer-amount');
+      var elBadge = document.getElementById('calc-lag-badge');
+
+      if (elReserve) elReserve.textContent = formatRupiah(totalReserve);
+      if (elDaily) elDaily.textContent = formatRupiah(dailyOutflow);
+      if (elBase) elBase.textContent = formatRupiah(baseWorking);
+      if (elBuf) elBuf.textContent = formatRupiah(bufferAmount);
+
+      if (elBadge) {
+        if (p.jedaHari <= 5) {
+          elBadge.setAttribute('data-health', 'healthy');
+          elBadge.textContent = 'Pencairan Cepat (' + p.jedaHari + ' Hari)';
+        } else if (p.jedaHari <= 12) {
+          elBadge.setAttribute('data-health', 'lag');
+          elBadge.textContent = 'Rentang Jeda Escrow (' + p.jedaHari + ' Hari)';
+        } else {
+          elBadge.setAttribute('data-health', 'deficit');
+          elBadge.textContent = 'Jeda Tinggi (' + p.jedaHari + ' Hari • Waspada Likuiditas)';
+        }
+      }
+
+      var pExp = document.getElementById('preset-express');
+      var pStd = document.getElementById('preset-standard');
+      var pPro = document.getElementById('preset-promo');
+      if (pExp) pExp.classList.toggle('is-active', p.jedaHari === 5 && p.bufferPersen === 10);
+      if (pStd) pStd.classList.toggle('is-active', p.jedaHari === 8 && p.bufferPersen === 15);
+      if (pPro) pPro.classList.toggle('is-active', p.jedaHari === 12 && p.bufferPersen === 25);
+    }
+
+    // --- Render Dashboard ---
+    function renderAll() {
+      syncFilterControlsUI();
+      var periodTx = getFilteredByPeriod(appState.transactions);
+      var chronological = periodTx.slice().sort(function (a, b) {
+        return a.date.localeCompare(b.date);
+      }).map(function (tx) {
+        return { tx: tx, metrics: computeRowMetrics(tx) };
+      });
+
+      renderKpisAndNotice(chronological);
+      renderCharts(chronological);
+      renderTable();
+
+      var avgBtn = document.getElementById('btn-sync-avg');
+      if (avgBtn) avgBtn.disabled = appState.transactions.length === 0;
+
+      var exportBtn = document.getElementById('btn-export-csv');
+      if (exportBtn) exportBtn.disabled = appState.transactions.length === 0;
+
+      var resetBtn = document.getElementById('btn-reset-all');
+      if (resetBtn) resetBtn.disabled = appState.transactions.length === 0;
+    }
+
+    function syncFilterControlsUI() {
+      var p = appState.platformFilter;
+      var tabAll = document.getElementById('tab-all');
+      var tabShopee = document.getElementById('tab-shopee');
+      var tabTiktok = document.getElementById('tab-tiktok');
+
+      if (tabAll) {
+        tabAll.classList.toggle('is-active', p === 'all');
+        tabAll.setAttribute('aria-selected', p === 'all' ? 'true' : 'false');
+      }
+      if (tabShopee) {
+        tabShopee.classList.toggle('is-active', p === 'shopee');
+        tabShopee.setAttribute('aria-selected', p === 'shopee' ? 'true' : 'false');
+      }
+      if (tabTiktok) {
+        tabTiktok.classList.toggle('is-active', p === 'tiktok');
+        tabTiktok.setAttribute('aria-selected', p === 'tiktok' ? 'true' : 'false');
+      }
+
+      var hppWrap = document.getElementById('hpp-allocation-wrap');
+      var hppChk = document.getElementById('chk-allocate-hpp');
+      if (hppWrap) hppWrap.classList.toggle('is-visible', p !== 'all');
+      if (hppChk) hppChk.checked = appState.allocateHppInPlatform;
+
+      var periodSelect = document.getElementById('period-filter');
+      if (periodSelect) periodSelect.value = appState.periodFilter;
+    }
+
+    function renderKpisAndNotice(chronological) {
+      var sumInflow = 0;
+      var sumInflowShopee = 0;
+      var sumInflowTiktok = 0;
+      var sumAds = 0;
+      var sumAdsShopee = 0;
+      var sumAdsTiktok = 0;
+      var sumHpp = 0;
+      var sumRawHpp = 0;
+
+      chronological.forEach(function (item) {
+        sumInflow += item.metrics.inflow;
+        sumInflowShopee += item.metrics.inflowShopee;
+        sumInflowTiktok += item.metrics.inflowTiktok;
+        sumAds += item.metrics.ads;
+        sumAdsShopee += item.metrics.adsShopee;
+        sumAdsTiktok += item.metrics.adsTiktok;
+        sumHpp += item.metrics.hpp;
+        sumRawHpp += item.metrics.hppTotal;
+      });
+
+      var sumNet = sumInflow - (sumAds + sumHpp);
+      var adRatio = sumInflow > 0 ? ((sumAds / sumInflow) * 100).toFixed(1) : '0.0';
+
+      var elNetVal = document.getElementById('kpi-net-value');
+      var elNetSub = document.getElementById('kpi-net-sub');
+      var elInflowVal = document.getElementById('kpi-inflow-value');
+      var elInflowSub = document.getElementById('kpi-inflow-sub');
+      var elAdsVal = document.getElementById('kpi-ads-value');
+      var elAdsSub = document.getElementById('kpi-ads-sub');
+      var elHppLabel = document.getElementById('kpi-hpp-label');
+      var elHppVal = document.getElementById('kpi-hpp-value');
+      var elHppSub = document.getElementById('kpi-hpp-sub');
+
+      if (elNetVal) {
+        elNetVal.textContent = formatRupiah(sumNet);
+        elNetVal.className = 'kpi-value' + (chronological.length > 0 ? (sumNet >= 0 ? ' is-positive' : ' is-negative') : '');
+      }
+      if (elNetSub) {
+        if (appState.platformFilter === 'all') {
+          elNetSub.textContent = 'Total Pencairan − (Total Iklan + Produksi)';
+        } else if (appState.allocateHppInPlatform) {
+          elNetSub.textContent = 'Pencairan Platform − (Iklan + Est. HPP Proporsional)';
+        } else {
+          elNetSub.textContent = 'Kontribusi Platform: Pencairan − Iklan Platform';
+        }
+      }
+
+      if (elInflowVal) elInflowVal.textContent = formatRupiah(sumInflow);
+      if (elInflowSub) {
+        if (appState.platformFilter === 'all') {
+          elInflowSub.textContent = 'Shopee: ' + formatRupiah(sumInflowShopee) + ' • TikTok: ' + formatRupiah(sumInflowTiktok);
+        } else if (appState.platformFilter === 'shopee') {
+          elInflowSub.textContent = 'Khusus Pencairan Saldo Shopee';
+        } else {
+          elInflowSub.textContent = 'Khusus Pencairan Saldo TikTok Shop';
+        }
+      }
+
+      if (elAdsVal) elAdsVal.textContent = formatRupiah(sumAds);
+      if (elAdsSub) {
+        if (appState.platformFilter === 'all') {
+          elAdsSub.textContent = 'Shopee: ' + formatRupiah(sumAdsShopee) + ' • TikTok: ' + formatRupiah(sumAdsTiktok) + ' (' + adRatio + '% inflow)';
+        } else {
+          elAdsSub.textContent = 'Rasio iklan terhadap pencairan: ' + adRatio + '%';
+        }
+      }
+
+      if (elHppLabel && elHppVal && elHppSub) {
+        if (appState.platformFilter === 'all') {
+          elHppLabel.textContent = 'Total Biaya Produksi / HPP';
+          elHppVal.textContent = formatRupiah(sumHpp);
+          elHppSub.textContent = 'Gabungan seluruh produk & kemasan';
+        } else if (appState.allocateHppInPlatform) {
+          elHppLabel.textContent = 'Estimasi Alokasi HPP';
+          elHppVal.textContent = formatRupiah(sumHpp);
+          elHppSub.textContent = 'Proporsional rasio inflow (Total toko: ' + formatRupiah(sumRawHpp) + ')';
+        } else {
+          elHppLabel.textContent = 'Biaya Produksi / HPP (Toko)';
+          elHppVal.textContent = formatRupiah(sumRawHpp);
+          elHppSub.textContent = 'Dicatat gabungan; tidak dikurangkan di tab per platform';
+        }
+      }
+
+      // Health Status
+      var health = evaluateHealthStatus(chronological);
+      var tile = document.getElementById('kpi-status-tile');
+      var pill = document.getElementById('kpi-status-pill');
+      var sub = document.getElementById('kpi-status-sub');
+      if (tile) tile.setAttribute('data-health', health.code);
+      if (pill) {
+        pill.setAttribute('data-health', health.code);
+        pill.textContent = health.label;
+      }
+      if (sub) sub.textContent = health.sub;
+
+      // Notice strip
+      var notice = document.getElementById('context-notice');
+      var noticeText = document.getElementById('context-notice-text');
+      var noticeCount = document.getElementById('context-notice-count');
+      if (noticeCount) noticeCount.textContent = chronological.length + ' Hari Tercatat';
+
+      if (notice && noticeText) {
+        if (appState.platformFilter === 'all') {
+          notice.setAttribute('data-tone', health.code === 'deficit' ? 'error' : (health.code === 'lag' ? 'warning' : 'info'));
+          noticeText.innerHTML = 'Menampilkan <strong>Gabungan (Total Toko)</strong>: seluruh pencairan Shopee &amp; TikTok Shop dikurangi total iklan dan biaya produksi gabungan.';
+        } else {
+          var platName = appState.platformFilter === 'shopee' ? 'Khusus Shopee' : 'Khusus TikTok Shop';
+          notice.setAttribute('data-tone', 'info');
+          noticeText.innerHTML = 'Mode filter <strong>' + platName + '</strong>. Karena biaya produksi/HPP diinput gabungan, aktifkan opsi <em>Alokasi HPP proporsional</em> di atas jika ingin menyertakan estimasi HPP dalam arus kas platform.';
+        }
+      }
+    }
+
+    function renderCharts(chronological) {
+      var trendEmpty = document.getElementById('trend-chart-empty');
+      var bdEmpty = document.getElementById('breakdown-chart-empty');
+
+      if (chronological.length === 0) {
+        if (trendEmpty) trendEmpty.classList.remove('is-hidden');
+        if (bdEmpty) bdEmpty.classList.remove('is-hidden');
+        if (trendChartInstance) { trendChartInstance.destroy(); trendChartInstance = null; }
+        if (breakdownChartInstance) { breakdownChartInstance.destroy(); breakdownChartInstance = null; }
+        updateBreakdownList(0, 0, 0);
+        return;
+      }
+
+      if (trendEmpty) trendEmpty.classList.add('is-hidden');
+      if (bdEmpty) bdEmpty.classList.add('is-hidden');
+
+      var cBlue = getCssToken('--data-1');
+      var cPurple = getCssToken('--data-2');
+      var cMagenta = getCssToken('--data-4');
+      var cInk = getCssToken('--on-surface');
+      var cVar = getCssToken('--on-surface-variant');
+      var cRule = getCssToken('--outline-variant');
+      var cZero = getCssToken('--outline');
+      var monoFont = getCssToken('--font-label');
+
+      // 1. Trend Chart
+      var labels = chronological.map(function (r) { return formatShortDateId(r.tx.date); });
+      var dataInflow = chronological.map(function (r) { return r.metrics.inflow; });
+      var dataAds = chronological.map(function (r) { return r.metrics.ads; });
+      var dataHpp = chronological.map(function (r) { return r.metrics.hpp; });
+      var dataNet = chronological.map(function (r) { return r.metrics.net; });
+
+      var trendCtx = document.getElementById('trendChart');
+      if (trendCtx && typeof Chart !== 'undefined') {
+        if (trendChartInstance) trendChartInstance.destroy();
+        trendChartInstance = new Chart(trendCtx, {
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                type: 'bar',
+                label: 'Pencairan Masuk (Inflow)',
+                data: dataInflow,
+                backgroundColor: cBlue,
+                borderRadius: 0,
+                barPercentage: 0.72,
+                categoryPercentage: 0.75,
+                order: 2
+              },
+              {
+                type: 'bar',
+                label: 'Biaya Iklan',
+                data: dataAds,
+                backgroundColor: cMagenta,
+                borderRadius: 0,
+                stack: 'outflow',
+                barPercentage: 0.72,
+                categoryPercentage: 0.75,
+                order: 3
+              },
+              {
+                type: 'bar',
+                label: 'Biaya Produksi / HPP',
+                data: dataHpp,
+                backgroundColor: cPurple,
+                borderRadius: 0,
+                stack: 'outflow',
+                barPercentage: 0.72,
+                categoryPercentage: 0.75,
+                order: 4
+              },
+              {
+                type: 'line',
+                label: 'Arus Kas Bersih',
+                data: dataNet,
+                borderColor: cInk,
+                backgroundColor: cInk,
+                borderWidth: 2,
+                pointRadius: 3,
+                pointHoverRadius: 5,
+                tension: 0,
+                order: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                cornerRadius: 0,
+                backgroundColor: getCssToken('--background'),
+                titleColor: cInk,
+                bodyColor: cInk,
+                borderColor: cRule,
+                borderWidth: 1,
+                titleFont: { family: monoFont, size: 12 },
+                bodyFont: { family: monoFont, size: 12 },
+                callbacks: {
+                  label: function (ctx) {
+                    return ctx.dataset.label + ': ' + formatRupiah(ctx.parsed.y);
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: cVar, font: { family: monoFont, size: 11 } }
+              },
+              y: {
+                grid: {
+                  color: function (ctx) {
+                    return ctx.tick && ctx.tick.value === 0 ? cZero : cRule;
+                  }
+                },
+                ticks: {
+                  color: cVar,
+                  font: { family: monoFont, size: 11 },
+                  callback: function (val) {
+                    if (Math.abs(val) >= 1000000) return 'Rp ' + (val / 1000000).toFixed(1) + 'jt';
+                    if (Math.abs(val) >= 1000) return 'Rp ' + (val / 1000).toFixed(0) + 'rb';
+                    return 'Rp ' + val;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // 2. Breakdown Chart
+      var sumAdShopee = 0;
+      var sumAdTiktok = 0;
+      var sumHpp = 0;
+
+      chronological.forEach(function (r) {
+        if (appState.platformFilter === 'all') {
+          sumAdShopee += r.metrics.adsShopee;
+          sumAdTiktok += r.metrics.adsTiktok;
+          sumHpp += r.metrics.hpp;
+        } else if (appState.platformFilter === 'shopee') {
+          sumAdShopee += r.metrics.adsShopee;
+          sumHpp += r.metrics.hpp;
+        } else {
+          sumAdTiktok += r.metrics.adsTiktok;
+          sumHpp += r.metrics.hpp;
+        }
+      });
+
+      updateBreakdownList(sumAdShopee, sumAdTiktok, sumHpp);
+
+      var bdSub = document.getElementById('breakdown-subtitle');
+      if (bdSub) {
+        if (appState.platformFilter === 'all') {
+          bdSub.textContent = 'Iklan Shopee vs Iklan TikTok Shop vs Biaya Produksi / HPP';
+        } else if (appState.platformFilter === 'shopee') {
+          bdSub.textContent = appState.allocateHppInPlatform
+            ? 'Iklan Shopee vs Estimasi Alokasi HPP Proporsional'
+            : 'Iklan Shopee (HPP tercatat di level gabungan toko)';
+        } else {
+          bdSub.textContent = appState.allocateHppInPlatform
+            ? 'Iklan TikTok Shop vs Estimasi Alokasi HPP Proporsional'
+            : 'Iklan TikTok Shop (HPP tercatat di level gabungan toko)';
+        }
+      }
+
+      var bdCtx = document.getElementById('breakdownChart');
+      if (bdCtx && typeof Chart !== 'undefined') {
+        if (breakdownChartInstance) breakdownChartInstance.destroy();
+        var bdTotal = sumAdShopee + sumAdTiktok + sumHpp;
+        if (bdTotal === 0) {
+          if (bdEmpty) bdEmpty.classList.remove('is-hidden');
+          return;
+        }
+        breakdownChartInstance = new Chart(bdCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Iklan Shopee', 'Iklan TikTok', 'Produksi / HPP'],
+            datasets: [{
+              label: 'Total Pengeluaran',
+              data: [sumAdShopee, sumAdTiktok, sumHpp],
+              backgroundColor: [cBlue, cMagenta, cPurple],
+              borderRadius: 0,
+              barThickness: 26
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                cornerRadius: 0,
+                backgroundColor: getCssToken('--background'),
+                titleColor: cInk,
+                bodyColor: cInk,
+                borderColor: cRule,
+                borderWidth: 1,
+                bodyFont: { family: monoFont, size: 12 },
+                callbacks: {
+                  label: function (ctx) {
+                    var v = ctx.parsed.x || 0;
+                    var pct = bdTotal > 0 ? ((v / bdTotal) * 100).toFixed(1) : '0.0';
+                    return formatRupiah(v) + ' (' + pct + '%)';
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: cRule },
+                ticks: {
+                  color: cVar,
+                  font: { family: monoFont, size: 11 },
+                  callback: function (val) {
+                    if (val >= 1000000) return 'Rp ' + (val / 1000000).toFixed(1) + 'jt';
+                    if (val >= 1000) return 'Rp ' + (val / 1000).toFixed(0) + 'rb';
+                    return 'Rp ' + val;
+                  }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: cInk, font: { family: monoFont, size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function updateBreakdownList(adShopee, adTiktok, hpp) {
+      var total = adShopee + adTiktok + hpp;
+      function fmtShare(v) {
+        var pct = total > 0 ? ((v / total) * 100).toFixed(1) : '0.0';
+        return formatRupiah(v) + ' (' + pct + '%)';
+      }
+      var eS = document.getElementById('bd-shopee-val');
+      var eT = document.getElementById('bd-tiktok-val');
+      var eH = document.getElementById('bd-hpp-val');
+      var eTot = document.getElementById('bd-total-val');
+      if (eS) eS.textContent = fmtShare(adShopee);
+      if (eT) eT.textContent = fmtShare(adTiktok);
+      if (eH) eH.textContent = fmtShare(hpp);
+      if (eTot) eTot.textContent = formatRupiah(total);
+    }
+
+    function renderTable() {
+      var emptyBox = document.getElementById('table-empty-state');
+      var wrapper = document.getElementById('table-wrapper');
+      var tbody = document.getElementById('tx-table-body');
+      var tfoot = document.getElementById('tx-table-foot');
+      if (!emptyBox || !wrapper || !tbody || !tfoot) return;
+
+      if (appState.transactions.length === 0) {
+        emptyBox.style.display = 'flex';
+        wrapper.style.display = 'none';
+        return;
+      }
+
+      emptyBox.style.display = 'none';
+      wrapper.style.display = 'block';
+
+      var periodTx = getFilteredByPeriod(appState.transactions);
+      var queryEl = document.getElementById('search-tx');
+      var query = queryEl ? queryEl.value.trim().toLowerCase() : '';
+      var sortEl = document.getElementById('sort-tx');
+      var sortMode = sortEl ? sortEl.value : 'date-desc';
+
+      var rows = periodTx.map(function (tx) {
+        return { tx: tx, metrics: computeRowMetrics(tx) };
+      }).filter(function (item) {
+        if (!query) return true;
+        var dFormatted = formatDateId(item.tx.date).toLowerCase();
+        var noteLower = String(item.tx.note || '').toLowerCase();
+        return item.tx.date.indexOf(query) !== -1 || dFormatted.indexOf(query) !== -1 || noteLower.indexOf(query) !== -1;
+      });
+
+      rows.sort(function (a, b) {
+        if (sortMode === 'date-asc') return a.tx.date.localeCompare(b.tx.date);
+        if (sortMode === 'net-desc') return b.metrics.net - a.metrics.net;
+        if (sortMode === 'net-asc') return a.metrics.net - b.metrics.net;
+        return b.tx.date.localeCompare(a.tx.date);
+      });
+
+      var p = appState.platformFilter;
+      var showShopee = (p === 'all' || p === 'shopee');
+      var showTiktok = (p === 'all' || p === 'tiktok');
+      var showHpp = (p === 'all' || appState.allocateHppInPlatform);
+
+      var thInS = document.getElementById('th-inflow-shopee');
+      var thInT = document.getElementById('th-inflow-tiktok');
+      var thAdS = document.getElementById('th-ads-shopee');
+      var thAdT = document.getElementById('th-ads-tiktok');
+      var thHpp = document.getElementById('th-hpp');
+
+      if (thInS) thInS.style.display = showShopee ? '' : 'none';
+      if (thInT) thInT.style.display = showTiktok ? '' : 'none';
+      if (thAdS) thAdS.style.display = showShopee ? '' : 'none';
+      if (thAdT) thAdT.style.display = showTiktok ? '' : 'none';
+      if (thHpp) {
+        thHpp.style.display = showHpp ? '' : 'none';
+        thHpp.textContent = p === 'all' ? 'Produksi / HPP' : 'Est. HPP';
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: var(--space-lg); color: var(--on-surface-variant);">Tidak ada transaksi yang cocok dengan pencarian “' + escapeHtml(query) + '”.</td></tr>';
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      var totInS = 0, totInT = 0, totIn = 0, totAdS = 0, totAdT = 0, totHpp = 0, totNet = 0;
+
+      var htmlRows = rows.map(function (item) {
+        var tx = item.tx;
+        var m = item.metrics;
+        totInS += m.inflowShopee;
+        totInT += m.inflowTiktok;
+        totIn += m.inflow;
+        totAdS += m.adsShopee;
+        totAdT += m.adsTiktok;
+        totHpp += m.hpp;
+        totNet += m.net;
+
+        var netColor = m.net >= 0 ? 'color: var(--positive);' : 'color: var(--error);';
+        var rowCls = (editingId === tx.id) ? 'is-editing-row' : '';
+
+        return '<tr class="' + rowCls + '">' +
+          '<td class="mono-num" style="white-space: nowrap;">' + escapeHtml(formatDateId(tx.date)) + '</td>' +
+          (showShopee ? '<td class="num">' + formatRupiah(m.inflowShopee) + '</td>' : '') +
+          (showTiktok ? '<td class="num">' + formatRupiah(m.inflowTiktok) + '</td>' : '') +
+          '<td class="num" style="font-weight: 600;">' + formatRupiah(m.inflow) + '</td>' +
+          (showShopee ? '<td class="num">' + formatRupiah(m.adsShopee) + '</td>' : '') +
+          (showTiktok ? '<td class="num">' + formatRupiah(m.adsTiktok) + '</td>' : '') +
+          (showHpp ? '<td class="num">' + formatRupiah(m.hpp) + '</td>' : '') +
+          '<td class="num" style="font-weight: 600; ' + netColor + '">' + formatRupiah(m.net) + '</td>' +
+          '<td class="note-cell" title="' + escapeHtml(tx.note || '') + '">' + (tx.note ? escapeHtml(tx.note) : '<span style="color: var(--outline);">—</span>') + '</td>' +
+          '<td><div class="actions-cell">' +
+            '<button type="button" class="btn btn-edit-ghost" onclick="startEditTransaction(\'' + escapeHtml(tx.id) + '\')">Edit</button>' +
+            '<button type="button" class="btn btn-danger-ghost" data-armed="false" onclick="handleDeleteRow(\'' + escapeHtml(tx.id) + '\', this)">Hapus</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+
+      tbody.innerHTML = htmlRows;
+
+      var totNetColor = totNet >= 0 ? 'color: var(--positive);' : 'color: var(--error);';
+      tfoot.innerHTML = '<tr>' +
+        '<td>Total (' + rows.length + ' hari)</td>' +
+        (showShopee ? '<td class="num">' + formatRupiah(totInS) + '</td>' : '') +
+        (showTiktok ? '<td class="num">' + formatRupiah(totInT) + '</td>' : '') +
+        '<td class="num">' + formatRupiah(totIn) + '</td>' +
+        (showShopee ? '<td class="num">' + formatRupiah(totAdS) + '</td>' : '') +
+        (showTiktok ? '<td class="num">' + formatRupiah(totAdT) + '</td>' : '') +
+        (showHpp ? '<td class="num">' + formatRupiah(totHpp) + '</td>' : '') +
+        '<td class="num" style="' + totNetColor + '">' + formatRupiah(totNet) + '</td>' +
+        '<td colspan="2"></td>' +
+      '</tr>';
+    }
+
+    // --- Boot ---
+    async function initApp() {
+      var dateEl = document.getElementById('input-date');
+      if (dateEl && !dateEl.value) {
+        dateEl.value = getTodayIso();
+      }
+
+      await loadInitialState();
+      hydrateCalculatorInputs();
+      updateCalculatorView();
+      updateFormPreview();
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
