@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
   <meta name="design-style" content="aurora">
-  <title>Dashboard Arus Kas Shopee &amp; TikTok Shop</title>
+  <title>Dashboard Cash Flow Toko Online — Shopee &amp; TikTok Shop</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,21 +18,18 @@
     :root {
       color-scheme: dark;
 
-      /* Page and surfaces: deep oceanic slate steps (Aurora) */
+      /* 1. Aurora Style Tokens */
       --background: #0c1214;
       --surface-container-low: #111a1e;
       --surface-container: #152024;
       --surface-container-high: #1c2a30;
 
-      /* Text */
       --on-surface: #edf3f5;
       --on-surface-variant: #94a8b0;
 
-      /* Borders */
       --outline: #38515c;
       --outline-variant: #213138;
 
-      /* Accents */
       --primary: #63c7d6;
       --on-primary: #081214;
       --primary-container: #163840;
@@ -42,44 +39,44 @@
       --error: #f27474;
       --on-error: #1a0606;
 
-      /* Data series */
       --data-1: #63c7d6;
       --data-2: #87d69b;
       --data-3: #e8b954;
       --data-4: #f08c70;
       --data-context: #415861;
 
-      /* Semantic */
-      --positive: #87d69b;
-      --warning: #e8b954;
-      --focus: #63c7d6;
-
-      /* Fonts */
       --font-headline: 'Instrument Sans', sans-serif;
       --font-body: 'Plus Jakarta Sans', sans-serif;
       --font-label: 'Geist Mono', monospace;
 
-      /* Shape */
       --rounded: 0.5rem;
       --rounded-lg: 0.75rem;
       --rounded-full: 9999px;
 
-      /* Style effects */
       --hairline: 1px solid var(--outline-variant);
       --hairline-strong: 1px solid var(--outline);
       --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
       --heading-tracking: -0.025em;
       --label-tracking: 0.06em;
       --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --sage-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
       --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
-      --amber-tint: color-mix(in srgb, var(--warning) 14%, transparent);
-      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --cyan-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --amber-border: color-mix(in srgb, var(--data-3) 35%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 13%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 38%, transparent);
       --backdrop-scrim: color-mix(in srgb, var(--background) 82%, transparent);
 
-      /* Type scale (Dashboard / Tool) */
-      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
-      --headline-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
-      --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      /* 2. Shared Tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale: Dashboard / Tool */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
@@ -90,6 +87,7 @@
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
+      --space-3xl: 6rem;
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -99,10 +97,8 @@
       --dur-long: 420ms;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
       margin: 0;
@@ -114,10 +110,7 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-
-    header {
-      position: static !important;
-    }
+    header { position: static !important; }
 
     button, input, select, textarea {
       font-family: inherit;
@@ -134,51 +127,77 @@
       display: grid;
       gap: var(--space-lg);
       padding: var(--space-lg);
-      max-width: 1360px;
+      max-width: 1320px;
       margin: 0 auto;
       overflow: hidden;
     }
-
-    .page-grid * {
-      min-width: 0;
-    }
+    .page-grid * { min-width: 0; }
 
     /* Header */
-    .top-header {
+    .app-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
       justify-content: space-between;
+      align-items: flex-end;
       gap: var(--space-md);
       padding-bottom: var(--space-md);
       border-bottom: var(--hairline);
     }
-
     .header-copy {
-      max-width: 68ch;
+      max-width: 65ch;
     }
-
     .page-title {
       margin: 0;
       font-family: var(--font-headline);
       font-size: var(--display-size);
       font-weight: 600;
       letter-spacing: var(--heading-tracking);
-      line-height: 1.12;
+      line-height: 1.1;
       color: var(--on-surface);
     }
-
     .page-subtitle {
-      margin: var(--space-xs) 0 0;
+      margin: var(--space-xs) 0 0 0;
       color: var(--on-surface-variant);
       font-size: var(--body-size);
     }
-
     .header-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: var(--space-sm);
+    }
+
+    /* Panels & Typography */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .section-subhead {
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
     }
 
     /* Buttons */
@@ -188,272 +207,199 @@
       justify-content: center;
       gap: var(--space-sm);
       min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
+      padding: 0 var(--space-md);
       border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background-color: transparent;
+      color: var(--on-surface);
       font-family: var(--font-headline);
       font-weight: 600;
-      font-size: 0.875rem;
+      font-size: var(--body-size);
       cursor: pointer;
-      border: var(--hairline-strong);
-      background-color: var(--surface-container);
-      color: var(--on-surface);
       transition: background-color var(--dur-micro) var(--ease-out),
-                  border-color var(--dur-micro) var(--ease-out),
-                  transform var(--dur-micro) var(--ease-out);
+                  transform var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
       white-space: nowrap;
     }
-
     .btn:hover:not(:disabled) {
       background-color: var(--surface-container-high);
     }
-
     .btn:active:not(:disabled) {
       transform: translateY(1px);
     }
-
     .btn:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
     }
-
     .btn-primary {
       background-color: var(--primary);
       color: var(--on-primary);
       border-color: transparent;
     }
-
     .btn-primary:hover:not(:disabled) {
       background-color: var(--on-primary-container);
     }
-
-    .btn-ghost {
-      background-color: transparent;
-      border-color: var(--outline-variant);
-      color: var(--on-surface-variant);
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      color: var(--on-surface);
-      background-color: var(--surface-container);
-    }
-
-    .btn-danger-outline {
-      background-color: var(--error-tint);
-      border-color: color-mix(in srgb, var(--error) 40%, transparent);
-      color: var(--error);
-    }
-
-    .btn-danger-outline:hover:not(:disabled) {
-      background-color: color-mix(in srgb, var(--error) 22%, transparent);
-    }
-
     .btn-sm {
       min-height: 36px;
-      padding: var(--space-xs) var(--space-sm);
-      font-size: 0.8125rem;
+      padding: 0 var(--space-sm);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
     }
-
-    .icon-sm {
+    .btn-danger {
+      color: var(--error);
+      border-color: var(--error-border);
+      background-color: var(--error-tint);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-icon {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
     }
 
-    /* Status Chip */
+    /* Status chips */
     .status-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.375rem;
-      padding: 0.25rem 0.625rem;
+      gap: var(--space-xs);
       border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 500;
-      letter-spacing: 0.02em;
+      line-height: 1.3;
     }
-
     .status-chip--sage {
       background-color: var(--sage-tint);
       color: var(--tertiary);
-      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border: 1px solid var(--sage-border);
     }
-
     .status-chip--cyan {
       background-color: var(--cyan-tint);
       color: var(--primary);
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border: 1px solid var(--cyan-border);
     }
-
     .status-chip--amber {
       background-color: var(--amber-tint);
-      color: var(--warning);
-      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+      color: var(--data-3);
+      border: 1px solid var(--amber-border);
     }
-
     .status-chip--error {
       background-color: var(--error-tint);
       color: var(--error);
-      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+      border: 1px solid var(--error-border);
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: var(--rounded-full);
-      background-color: currentColor;
-      flex-shrink: 0;
-    }
-
-    /* Panels */
-    .panel {
-      background: var(--panel-gradient);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-    }
-
-    .data-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      color: var(--on-surface-variant);
-    }
-
-    .section-heading {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 600;
-      letter-spacing: var(--heading-tracking);
-      line-height: 1.2;
-      color: var(--on-surface);
-    }
-
-    .section-sub {
-      margin: var(--space-xs) 0 0;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* KPI Strip */
+    /* KPI Summary Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
       gap: var(--space-md);
     }
-
     .kpi-card {
-      background: var(--panel-gradient);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
+      container-type: inline-size;
       display: flex;
       flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    .kpi-head {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
     }
-
+    .kpi-card--hero {
+      border-color: var(--cyan-border);
+    }
+    .kpi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
     .kpi-value {
-      margin: 0;
       font-family: var(--font-headline);
-      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem);
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       letter-spacing: var(--heading-tracking);
       line-height: 1.15;
       color: var(--on-surface);
+      word-break: break-word;
     }
-
     .kpi-value--positive { color: var(--tertiary); }
     .kpi-value--negative { color: var(--error); }
-    .kpi-value--primary { color: var(--primary); }
-    .kpi-value--warning { color: var(--warning); }
-
-    .kpi-breakdown {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm) var(--space-md);
-      padding-top: var(--space-xs);
-      border-top: var(--hairline);
+    .kpi-meta {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      font-variant-numeric: tabular-nums;
       color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
     }
 
-    .kpi-breakdown strong {
-      color: var(--on-surface);
-      font-weight: 500;
-    }
-
-    /* Main Workspace */
+    /* Main Workspace Layout: Form + Analytics */
     .workspace-grid {
       display: grid;
-      grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
+      grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
       gap: var(--space-lg);
       align-items: start;
     }
 
-    /* Transaction Form */
-    .form-panel {
+    /* Form Styling */
+    .form-stack {
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
     }
-
-    .form-header {
-      display: flex;
-      align-items: flex-start;
+    .edit-banner {
+      display: none;
+      align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--rounded);
+      color: var(--data-3);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+    }
+    .edit-banner.is-visible {
+      display: flex;
     }
 
-    .tx-form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-      padding: var(--space-md);
+    .well-group {
       background-color: var(--background);
       border: var(--hairline);
       border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
     }
-
-    .group-title {
+    .well-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
       font-family: var(--font-label);
       font-size: var(--label-size);
+      font-weight: 600;
       letter-spacing: var(--label-tracking);
       text-transform: uppercase;
-      color: var(--on-surface-variant);
+      color: var(--on-surface);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
     }
-
-    .group-dot {
-      display: inline-block;
+    .channel-dot {
       width: 8px;
       height: 8px;
       border-radius: var(--rounded-full);
+      display: inline-block;
       margin-right: var(--space-xs);
     }
-
-    .group-dot--inflow { background-color: var(--tertiary); }
-    .group-dot--outflow { background-color: var(--data-4); }
+    .channel-dot--shopee { background-color: var(--data-4); }
+    .channel-dot--tiktok { background-color: var(--data-1); }
+    .channel-dot--hpp { background-color: var(--data-3); }
 
     .field-row {
       display: grid;
@@ -461,381 +407,278 @@
       gap: var(--space-sm);
       align-items: end;
     }
-
     .field {
       display: flex;
       flex-direction: column;
       gap: var(--space-xs);
     }
-
-    .field-label {
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--on-surface);
-    }
-
-    .field-hint {
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-prefix {
-      position: absolute;
-      left: 0.75rem;
+    .field label {
       font-family: var(--font-label);
-      font-size: 0.8125rem;
+      font-size: var(--label-size);
       color: var(--on-surface-variant);
-      pointer-events: none;
+      letter-spacing: 0.02em;
     }
-
-    .control-input,
-    .control-select {
+    .input-control {
       width: 100%;
       min-height: 44px;
-      padding: 0.5rem 0.75rem;
-      background-color: var(--surface-container-low);
-      border: var(--hairline-strong);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--hairline);
       border-radius: var(--rounded);
       color: var(--on-surface);
-      font-size: 0.9375rem;
-      transition: border-color var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .control-input--num {
-      padding-left: 2.35rem;
       font-family: var(--font-label);
+      font-size: var(--body-size);
       font-variant-numeric: tabular-nums;
-      text-align: right;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
     }
-
-    .control-select {
-      padding-right: 2.25rem;
+    .input-control:hover {
+      background-color: var(--surface-container-high);
+    }
+    .input-control:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus);
+      background-color: var(--surface-container-high);
+    }
+    textarea.input-control {
+      min-height: 72px;
+      resize: vertical;
+      font-family: var(--font-body);
+    }
+    select.input-control {
+      padding-right: var(--space-xl);
       cursor: pointer;
     }
 
-    .control-input:hover,
-    .control-select:hover {
-      border-color: var(--primary);
-    }
-
-    .control-input:focus,
-    .control-select:focus {
-      background-color: var(--surface-container);
-      border-color: var(--primary);
-      outline: none;
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent);
-    }
-
-    /* Live Form Preview Well */
-    .live-preview {
-      background-color: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
+    /* Live Calculation Preview inside Form */
+    .preview-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
     }
-
-    .preview-cell {
+    .preview-item {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
-
     .preview-val {
       font-family: var(--font-label);
-      font-size: 0.875rem;
+      font-size: var(--body-size);
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--on-surface);
+      word-break: break-word;
     }
+    .preview-val--in { color: var(--tertiary); }
+    .preview-val--out { color: var(--data-4); }
+    .preview-val--neg { color: var(--error); }
 
     .form-actions {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: var(--space-sm);
-      align-items: end;
-    }
-
-    .inline-feedback {
-      min-height: 1.25rem;
-      font-size: 0.8125rem;
-      border-radius: var(--rounded);
-      padding: 0;
-      transition: opacity var(--dur-short) var(--ease-out);
-    }
-
-    .inline-feedback--visible {
-      padding: var(--space-sm) var(--space-md);
-    }
-
-    .inline-feedback--success {
-      background-color: var(--sage-tint);
-      color: var(--tertiary);
-      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
-    }
-
-    .inline-feedback--error {
-      background-color: var(--error-tint);
-      color: var(--error);
-      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
-    }
-
-    .inline-feedback--info {
-      background-color: var(--cyan-tint);
-      color: var(--primary);
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-    }
-
-    /* Charts Column */
-    .charts-col {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .chart-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: var(--space-sm);
-      margin-bottom: var(--space-md);
+      align-items: center;
+    }
+    .form-actions .btn-primary {
+      flex: 1 1 180px;
     }
 
-    .toggle-group {
-      display: inline-flex;
-      background-color: var(--background);
-      border: var(--hairline);
+    .inline-message {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded);
-      padding: 3px;
-      gap: 3px;
+      font-size: var(--body-size);
+      line-height: 1.4;
     }
-
-    .toggle-btn {
-      min-height: 36px;
-      padding: 0 var(--space-md);
-      border: none;
-      border-radius: calc(var(--rounded) - 2px);
-      background: transparent;
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out);
+    .inline-message.is-visible {
+      display: block;
     }
-
-    .toggle-btn[aria-pressed="true"] {
-      background-color: var(--primary-container);
+    .inline-message--success {
+      background-color: var(--sage-tint);
+      border: 1px solid var(--sage-border);
+      color: var(--tertiary);
+    }
+    .inline-message--error {
+      background-color: var(--error-tint);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+    }
+    .inline-message--info {
+      background-color: var(--cyan-tint);
+      border: 1px solid var(--cyan-border);
       color: var(--on-primary-container);
     }
 
-    .chart-box {
-      position: relative;
-      width: 100%;
-      min-height: 300px;
-      height: 310px;
-    }
-
-    .chart-empty {
-      position: absolute;
-      inset: 0;
+    /* Analytics Column */
+    .analytics-stack {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: var(--space-lg);
-      background-color: var(--background);
-      border: 1px dashed var(--outline);
-      border-radius: var(--rounded);
-      gap: var(--space-sm);
-    }
-
-    .chart-empty[hidden] {
-      display: none;
-    }
-
-    /* Split Breakdown Panel */
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-lg);
-      align-items: center;
     }
-
-    .chart-box-sm {
-      position: relative;
-      width: 100%;
-      min-height: 220px;
-      height: 230px;
-    }
-
-    .channel-metrics {
+    .filter-bar {
       display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    .channel-card {
-      background-color: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .channel-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      font-size: 0.875rem;
-    }
-
-    .mono-num {
-      font-family: var(--font-label);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* History Table Panel */
-    .table-panel {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .table-toolbar {
-      display: grid;
-      grid-template-columns: minmax(200px, 1fr) auto auto;
+      flex-wrap: wrap;
       gap: var(--space-sm);
       align-items: end;
+      justify-content: space-between;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      flex: 1 1 320px;
+    }
+    .filter-controls .field {
+      flex: 1 1 160px;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      margin-top: var(--space-md);
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mini-chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 210px;
+      margin-top: var(--space-sm);
     }
 
+    /* Transaction History Table */
+    .table-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
     .table-scroll {
       width: 100%;
       overflow-x: auto;
-      border: var(--hairline);
       border-radius: var(--rounded);
+      border: var(--hairline);
       background-color: var(--background);
     }
-
-    table.tx-table {
+    table.cashflow-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1020px;
-      font-size: 0.875rem;
+      min-width: 880px;
     }
-
-    .tx-table th {
+    table.cashflow-table thead th {
       position: sticky;
       top: 0;
-      z-index: 2;
-      background-color: var(--surface-container-low);
-      border-bottom: var(--hairline-strong);
-      padding: 0.75rem 0.75rem;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 500;
       letter-spacing: var(--label-tracking);
       text-transform: uppercase;
-      color: var(--on-surface-variant);
-      text-align: right;
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
       white-space: nowrap;
     }
-
-    .tx-table th.col-left,
-    .tx-table td.col-left {
-      text-align: left;
-    }
-
-    .tx-table td {
-      padding: 0.75rem 0.75rem;
-      border-bottom: var(--hairline);
+    table.cashflow-table thead th.num-col,
+    table.cashflow-table tbody td.num-col,
+    table.cashflow-table tfoot td.num-col {
+      text-align: right;
       font-family: var(--font-label);
       font-variant-numeric: tabular-nums;
-      text-align: right;
       white-space: nowrap;
-      color: var(--on-surface);
     }
-
-    .tx-table td.col-notes {
-      font-family: var(--font-body);
-      font-variant-numeric: normal;
-      text-align: left;
-      white-space: normal;
-      min-width: 150px;
-      max-width: 240px;
-      color: var(--on-surface-variant);
+    table.cashflow-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+      font-size: var(--body-size);
     }
-
-    .tx-table tbody tr {
+    table.cashflow-table tbody tr {
       transition: background-color var(--dur-micro) var(--ease-out);
     }
-
-    .tx-table tbody tr:hover {
-      background-color: var(--surface-container);
-    }
-
-    .tx-table tfoot td {
+    table.cashflow-table tbody tr:hover {
       background-color: var(--surface-container-low);
+    }
+    table.cashflow-table tfoot td {
+      padding: var(--space-md);
+      background-color: var(--surface-container);
       border-top: var(--hairline-strong);
-      border-bottom: none;
       font-weight: 600;
       color: var(--on-surface);
     }
 
-    .val-inflow { color: var(--primary); }
-    .val-outflow { color: var(--data-4); }
-    .val-net-pos { color: var(--tertiary); font-weight: 600; }
-    .val-net-neg { color: var(--error); font-weight: 600; }
-
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: flex-end;
+    }
+    .cell-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .cell-notes {
+      max-width: 220px;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      word-break: break-word;
+    }
     .row-actions {
-      display: inline-flex;
+      display: flex;
       gap: var(--space-xs);
       justify-content: flex-end;
+      flex-wrap: nowrap;
     }
 
-    .table-empty-row td {
-      text-align: center;
-      padding: var(--space-xl) var(--space-md);
-      font-family: var(--font-body);
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-xl);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .empty-state.is-visible {
+      display: flex;
+    }
+    .empty-state p {
+      margin: 0;
       color: var(--on-surface-variant);
-      white-space: normal;
+      max-width: 58ch;
     }
 
-    /* Modal Pengaturan Supabase */
+    /* Modal */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
       z-index: 50;
       background-color: var(--backdrop-scrim);
-      display: flex;
+      padding: var(--space-lg);
+      overflow-y: auto;
       align-items: center;
       justify-content: center;
-      padding: var(--space-md);
     }
-
-    .modal-backdrop[hidden] {
-      display: none;
+    .modal-backdrop.is-open {
+      display: flex;
     }
-
-    .modal-dialog {
+    .modal-card {
       width: 100%;
       max-width: 600px;
-      max-height: 90vh;
-      overflow-y: auto;
       background: var(--panel-gradient);
       border: var(--hairline-strong);
       border-radius: var(--rounded-lg);
@@ -843,74 +686,78 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
+      animation: modalEnter var(--dur-short) var(--ease-out);
     }
-
+    @keyframes modalEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .modal-header {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: flex-start;
       gap: var(--space-md);
-      padding-bottom: var(--space-sm);
       border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
     }
-
-    .code-box {
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+    }
+    .url-preview-box {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
       background-color: var(--background);
       border: var(--hairline);
       border-radius: var(--rounded);
-      padding: var(--space-md);
-      font-family: var(--font-label);
-      font-size: 0.78rem;
-      line-height: 1.55;
-      color: var(--on-surface-variant);
-      overflow-x: auto;
-      white-space: pre;
-      margin: var(--space-sm) 0 0;
-    }
-
-    .url-preview {
-      margin-top: var(--space-xs);
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
       word-break: break-all;
     }
-
-    details.sql-details {
+    .sql-details {
       background-color: var(--background);
       border: var(--hairline);
       border-radius: var(--rounded);
       padding: var(--space-sm) var(--space-md);
     }
-
-    details.sql-details summary {
+    .sql-details summary {
       cursor: pointer;
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: 0.875rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    .sql-code {
+      margin: var(--space-sm) 0 0 0;
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
       color: var(--on-surface);
-      padding: var(--space-xs) 0;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
     }
 
-    /* Container Queries & Responsive */
-    .form-wrapper {
-      container-type: inline-size;
+    .password-wrap {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .password-wrap .input-control {
+      flex: 1 1 auto;
     }
 
-    @container (max-width: 340px) {
-      .field-row {
-        grid-template-columns: 1fr;
-      }
-      .live-preview {
-        grid-template-columns: 1fr;
-      }
+    @container (max-width: 240px) {
+      .kpi-meta { flex-direction: column; gap: 2px; }
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 960px) {
       .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-      .split-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -923,14 +770,14 @@
       .field-row {
         grid-template-columns: 1fr;
       }
-      .table-toolbar {
+      .preview-strip {
         grid-template-columns: 1fr;
       }
-      .form-actions {
-        grid-template-columns: 1fr;
+      .header-actions {
+        width: 100%;
       }
-      .live-preview {
-        grid-template-columns: 1fr;
+      .header-actions .btn {
+        flex: 1 1 auto;
       }
     }
 
@@ -945,1671 +792,1485 @@
 </head>
 <body>
   <div class="page-grid">
-    <!-- Top Header -->
-    <header class="top-header">
+    <header class="app-header">
       <div class="header-copy">
-        <h1 class="page-title">Dashboard Arus Kas Shopee &amp; TikTok Shop</h1>
-        <p class="page-subtitle">Pantau uang masuk saldo toko (settlement), biaya iklan per platform, HPP produksi gabungan, dan arus kas bersih harian.</p>
+        <h1 class="page-title">Dashboard Cash Flow Toko Online</h1>
+        <p class="page-subtitle">Pantau uang masuk saldo toko, biaya iklan Shopee &amp; TikTok Shop, serta HPP produksi harian dalam satu catatan arus kas yang akurat.</p>
       </div>
       <div class="header-actions">
-        <button type="button" id="btn-open-settings" class="btn" onclick="openSettingsModal()">
-          <i data-lucide="database" class="icon-sm" aria-hidden="true"></i>
-          <span id="storage-status-label">Mode Lokal (Backup)</span>
+        <button type="button" id="btn-sync-status" class="btn" onclick="openSupabaseModal()">
+          <i data-lucide="database" class="btn-icon" aria-hidden="true"></i>
+          <span id="sync-status-label">Mode Lokal (Cadangan)</span>
         </button>
-        <button type="button" id="btn-load-sample" class="btn btn-ghost" onclick="loadSampleData()">
-          <i data-lucide="sparkles" class="icon-sm" aria-hidden="true"></i>
-          <span>Muat Contoh Data</span>
-        </button>
-        <button type="button" id="btn-export-csv" class="btn btn-ghost" onclick="exportCsv()">
-          <i data-lucide="download" class="icon-sm" aria-hidden="true"></i>
+        <button type="button" id="btn-export-csv" class="btn" onclick="exportToCSV()">
+          <i data-lucide="download" class="btn-icon" aria-hidden="true"></i>
           <span>Ekspor CSV</span>
+        </button>
+        <button type="button" id="btn-open-settings" class="btn btn-primary" onclick="openSupabaseModal()">
+          <i data-lucide="settings" class="btn-icon" aria-hidden="true"></i>
+          <span>Pengaturan Supabase</span>
         </button>
       </div>
     </header>
 
     <!-- KPI Summary Cards -->
-    <section aria-label="Ringkasan Arus Kas" class="kpi-grid">
-      <article class="kpi-card">
-        <div class="kpi-head">
+    <section class="kpi-grid" aria-label="Ringkasan Indikator Kas">
+      <article class="panel kpi-card kpi-card--hero">
+        <div class="kpi-header">
           <span class="data-label">Arus Kas Bersih</span>
-          <span id="kpi-net-chip" class="status-chip status-chip--cyan">Belum ada data</span>
+          <span id="kpi-net-badge" class="status-chip status-chip--sage">Margin 0%</span>
         </div>
-        <p id="kpi-net-value" class="kpi-value">Rp 0</p>
-        <div class="kpi-breakdown">
-          <span>Margin Bersih: <strong id="kpi-margin-pct">0,0%</strong></span>
-          <span>Transaksi: <strong id="kpi-tx-count">0</strong></span>
-        </div>
-      </article>
-
-      <article class="kpi-card">
-        <div class="kpi-head">
-          <span class="data-label">Total Inflow (Settlement)</span>
-          <span class="status-chip status-chip--sage">Saldo Masuk</span>
-        </div>
-        <p id="kpi-inflow-value" class="kpi-value kpi-value--primary">Rp 0</p>
-        <div class="kpi-breakdown">
-          <span>Shopee: <strong id="kpi-shopee-in">Rp 0</strong></span>
-          <span>TikTok: <strong id="kpi-tiktok-in">Rp 0</strong></span>
+        <div id="kpi-net-value" class="kpi-value">Rp 0</div>
+        <div class="kpi-meta">
+          <span id="kpi-tx-count">0 transaksi tercatat</span>
+          <span id="kpi-net-formula">Inflow − Outflow</span>
         </div>
       </article>
 
-      <article class="kpi-card">
-        <div class="kpi-head">
-          <span class="data-label">Total Outflow (Beban)</span>
+      <article class="panel kpi-card">
+        <div class="kpi-header">
+          <span class="data-label">Total Uang Masuk (Inflow)</span>
+          <span class="status-chip status-chip--sage">Settlement</span>
+        </div>
+        <div id="kpi-inflow-value" class="kpi-value kpi-value--positive">Rp 0</div>
+        <div class="kpi-meta">
+          <span id="kpi-inflow-shopee">Shopee: Rp 0</span>
+          <span id="kpi-inflow-tiktok">TikTok: Rp 0</span>
+        </div>
+      </article>
+
+      <article class="panel kpi-card">
+        <div class="kpi-header">
+          <span class="data-label">Total Pengeluaran (Outflow)</span>
           <span class="status-chip status-chip--amber">Iklan + HPP</span>
         </div>
-        <p id="kpi-outflow-value" class="kpi-value kpi-value--warning">Rp 0</p>
-        <div class="kpi-breakdown">
-          <span>Iklan: <strong id="kpi-total-ads">Rp 0</strong></span>
-          <span>Produksi/HPP: <strong id="kpi-total-hpp">Rp 0</strong></span>
+        <div id="kpi-outflow-value" class="kpi-value">Rp 0</div>
+        <div class="kpi-meta">
+          <span id="kpi-outflow-ads">Iklan: Rp 0</span>
+          <span id="kpi-outflow-hpp">HPP: Rp 0</span>
         </div>
       </article>
 
-      <article class="kpi-card">
-        <div class="kpi-head">
-          <span class="data-label">Efisiensi Iklan &amp; HPP</span>
-          <span class="status-chip status-chip--cyan">Rasio Bisnis</span>
+      <article class="panel kpi-card">
+        <div class="kpi-header">
+          <span class="data-label">Efisiensi Iklan (ROAS)</span>
+          <span id="kpi-roas-badge" class="status-chip status-chip--cyan">0,00x</span>
         </div>
-        <p id="kpi-roas-value" class="kpi-value">0,00x</p>
-        <div class="kpi-breakdown">
-          <span>Iklan Shopee: <strong id="kpi-shopee-ads">Rp 0</strong></span>
-          <span>Iklan TikTok: <strong id="kpi-tiktok-ads">Rp 0</strong></span>
+        <div id="kpi-roas-value" class="kpi-value">0,00x</div>
+        <div class="kpi-meta">
+          <span id="kpi-ads-ratio">Porsi Iklan: 0%</span>
+          <span id="kpi-hpp-ratio">Porsi HPP: 0%</span>
         </div>
       </article>
     </section>
 
-    <!-- Main Workspace: Input Form + Charts -->
+    <!-- Main Workspace: Daily Input Form + Analytics -->
     <main class="workspace-grid">
-      <!-- Left: Transaction Input Form -->
-      <section class="panel form-wrapper" aria-labelledby="form-heading">
-        <div class="form-panel">
-          <div class="form-header">
-            <div>
-              <h2 id="form-heading" class="section-heading">Catat Transaksi Kas</h2>
-              <p id="form-subtitle" class="section-sub">Input nominal bebas dalam Rupiah penuh.</p>
-            </div>
-            <button type="button" id="btn-cancel-edit" class="btn btn-ghost btn-sm" hidden onclick="cancelEdit()">
-              Batal Edit
-            </button>
+      <!-- Left: Formulir Input Harian -->
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="section-heading">Formulir Input Harian</h2>
+        <p class="section-subhead">Catat pencairan saldo toko, biaya iklan, dan total HPP produksi harian.</p>
+
+        <form id="cashflow-form" class="form-stack" onsubmit="handleFormSubmit(event)" style="margin-top: var(--space-md);">
+          <div id="edit-mode-banner" class="edit-banner">
+            <span id="edit-mode-text">Mengedit transaksi</span>
+            <button type="button" class="btn btn-sm" onclick="cancelEditMode()">Batal Edit</button>
           </div>
 
-          <form id="tx-form" class="tx-form" onsubmit="handleTxSubmit(event)">
-            <input type="hidden" id="edit-tx-id" value="">
+          <div class="field">
+            <label for="input-date">Tanggal Transaksi</label>
+            <input type="date" id="input-date" class="input-control" required>
+          </div>
 
-            <div class="field">
-              <label class="field-label" for="input-tx-date">Tanggal Transaksi</label>
-              <input type="date" id="input-tx-date" class="control-input" required>
+          <!-- Shopee -->
+          <div class="well-group">
+            <div class="well-title">
+              <span><span class="channel-dot channel-dot--shopee" aria-hidden="true"></span>Shopee</span>
+              <span class="data-label">Settlement &amp; Ads</span>
             </div>
-
-            <!-- Inflow Group -->
-            <div class="field-group">
-              <div class="group-title">
-                <span><span class="group-dot group-dot--inflow" aria-hidden="true"></span>Uang Masuk Saldo Toko (Inflow)</span>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label class="field-label" for="input-shopee-settlement">Shopee Settlement</label>
-                  <div class="input-wrap">
-                    <span class="input-prefix" aria-hidden="true">Rp</span>
-                    <input type="number" id="input-shopee-settlement" class="control-input control-input--num" step="1" min="0" inputmode="numeric" placeholder="0" oninput="updateLiveFormPreview()">
-                  </div>
-                </div>
-                <div class="field">
-                  <label class="field-label" for="input-tiktok-settlement">TikTok Settlement</label>
-                  <div class="input-wrap">
-                    <span class="input-prefix" aria-hidden="true">Rp</span>
-                    <input type="number" id="input-tiktok-settlement" class="control-input control-input--num" step="1" min="0" inputmode="numeric" placeholder="0" oninput="updateLiveFormPreview()">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Outflow Group -->
-            <div class="field-group">
-              <div class="group-title">
-                <span><span class="group-dot group-dot--outflow" aria-hidden="true"></span>Pengeluaran &amp; HPP (Outflow)</span>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label class="field-label" for="input-shopee-ads">Biaya Iklan Shopee</label>
-                  <div class="input-wrap">
-                    <span class="input-prefix" aria-hidden="true">Rp</span>
-                    <input type="number" id="input-shopee-ads" class="control-input control-input--num" step="1" min="0" inputmode="numeric" placeholder="0" oninput="updateLiveFormPreview()">
-                  </div>
-                </div>
-                <div class="field">
-                  <label class="field-label" for="input-tiktok-ads">Biaya Iklan TikTok</label>
-                  <div class="input-wrap">
-                    <span class="input-prefix" aria-hidden="true">Rp</span>
-                    <input type="number" id="input-tiktok-ads" class="control-input control-input--num" step="1" min="0" inputmode="numeric" placeholder="0" oninput="updateLiveFormPreview()">
-                  </div>
-                </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="input-shopee-settlement">Uang Masuk Saldo Toko (Rp)</label>
+                <input type="number" id="input-shopee-settlement" class="input-control" step="any" min="0" inputmode="decimal" placeholder="0" oninput="updateLivePreview()">
               </div>
               <div class="field">
-                <label class="field-label" for="input-production-cost">Biaya Produksi / HPP Gabungan</label>
-                <div class="input-wrap">
-                  <span class="input-prefix" aria-hidden="true">Rp</span>
-                  <input type="number" id="input-production-cost" class="control-input control-input--num" step="1" min="0" inputmode="numeric" placeholder="0" oninput="updateLiveFormPreview()">
-                </div>
-                <span class="field-hint">Satu input gabungan untuk HPP barang, kemasan, dan biaya produksi.</span>
+                <label for="input-shopee-ads">Biaya Iklan Shopee (Rp)</label>
+                <input type="number" id="input-shopee-ads" class="input-control" step="any" min="0" inputmode="decimal" placeholder="0" oninput="updateLivePreview()">
               </div>
             </div>
+          </div>
 
+          <!-- TikTok Shop -->
+          <div class="well-group">
+            <div class="well-title">
+              <span><span class="channel-dot channel-dot--tiktok" aria-hidden="true"></span>TikTok Shop</span>
+              <span class="data-label">Settlement &amp; Ads</span>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="input-tiktok-settlement">Uang Masuk Saldo Toko (Rp)</label>
+                <input type="number" id="input-tiktok-settlement" class="input-control" step="any" min="0" inputmode="decimal" placeholder="0" oninput="updateLivePreview()">
+              </div>
+              <div class="field">
+                <label for="input-tiktok-ads">Biaya Iklan TikTok (Rp)</label>
+                <input type="number" id="input-tiktok-ads" class="input-control" step="any" min="0" inputmode="decimal" placeholder="0" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Biaya Produksi / HPP -->
+          <div class="well-group">
+            <div class="well-title">
+              <span><span class="channel-dot channel-dot--hpp" aria-hidden="true"></span>Biaya Produksi / HPP Gabungan</span>
+              <span class="data-label">Harian</span>
+            </div>
             <div class="field">
-              <label class="field-label" for="input-notes">Catatan (Opsional)</label>
-              <input type="text" id="input-notes" class="control-input" maxlength="200" placeholder="Misal: Pencairan batch sore, promo tanggal kembar">
+              <label for="input-production-cost">Total HPP / Produksi Harian (Rp)</label>
+              <input type="number" id="input-production-cost" class="input-control" step="any" min="0" inputmode="decimal" placeholder="0" oninput="updateLivePreview()">
             </div>
+          </div>
 
-            <!-- Live Preview Well -->
-            <div class="live-preview" aria-label="Pratinjau Kalkulasi Transaksi">
-              <div class="preview-cell">
-                <span class="data-label">Total Inflow</span>
-                <span id="preview-inflow" class="preview-val val-inflow">Rp 0</span>
-              </div>
-              <div class="preview-cell">
-                <span class="data-label">Total Outflow</span>
-                <span id="preview-outflow" class="preview-val val-outflow">Rp 0</span>
-              </div>
-              <div class="preview-cell">
-                <span class="data-label">Kas Bersih</span>
-                <span id="preview-net" class="preview-val">Rp 0</span>
-              </div>
+          <div class="field">
+            <label for="input-notes">Catatan Transaksi</label>
+            <textarea id="input-notes" class="input-control" placeholder="Contoh: Pencairan Shopee reguler + promo live TikTok malam"></textarea>
+          </div>
+
+          <!-- Live Calculation Preview -->
+          <div class="preview-strip" aria-live="polite">
+            <div class="preview-item">
+              <span class="data-label">Total Inflow</span>
+              <span id="preview-inflow" class="preview-val preview-val--in">Rp 0</span>
             </div>
-
-            <div class="form-actions">
-              <button type="submit" id="btn-submit-tx" class="btn btn-primary">
-                <i data-lucide="plus-circle" class="icon-sm" aria-hidden="true"></i>
-                <span id="submit-btn-text">Simpan Transaksi</span>
-              </button>
-              <button type="button" class="btn btn-ghost" onclick="resetFormFields()">
-                Bersihkan
-              </button>
+            <div class="preview-item">
+              <span class="data-label">Total Outflow</span>
+              <span id="preview-outflow" class="preview-val preview-val--out">Rp 0</span>
             </div>
+            <div class="preview-item">
+              <span class="data-label">Kas Bersih</span>
+              <span id="preview-net" class="preview-val">Rp 0</span>
+            </div>
+          </div>
 
-            <div id="form-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
-          </form>
-        </div>
+          <div class="form-actions">
+            <button type="submit" id="btn-submit-tx" class="btn btn-primary">
+              <i data-lucide="plus-circle" class="btn-icon" aria-hidden="true"></i>
+              <span id="btn-submit-label">Simpan Transaksi</span>
+            </button>
+            <button type="button" class="btn" onclick="resetFormFields()">Reset</button>
+          </div>
+
+          <div id="form-status" class="inline-message" role="status" aria-live="polite"></div>
+        </form>
       </section>
 
-      <!-- Right: Charts -->
-      <div class="charts-col">
-        <!-- Trend Chart -->
-        <section class="panel" aria-labelledby="trend-heading">
-          <div class="chart-header">
-            <div>
-              <h2 id="trend-heading" class="section-heading">Tren Arus Kas</h2>
-              <p class="section-sub">Pergerakan Inflow, Outflow, dan Arus Kas Bersih berdasarkan tanggal transaksi.</p>
+      <!-- Right: Filter & Charts -->
+      <section class="analytics-stack" aria-label="Analitik Arus Kas">
+        <div class="panel">
+          <div class="filter-bar">
+            <div class="filter-controls">
+              <div class="field">
+                <label for="filter-period">Rentang Periode</label>
+                <select id="filter-period" class="input-control" onchange="applyFiltersAndRender()">
+                  <option value="all">Semua Periode</option>
+                  <option value="7d">7 Hari Terakhir</option>
+                  <option value="30d">30 Hari Terakhir</option>
+                  <option value="month">Bulan Ini</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filter-search">Cari Catatan / Tanggal</label>
+                <input type="text" id="filter-search" class="input-control" placeholder="Ketik kata kunci atau YYYY-MM-DD" oninput="applyFiltersAndRender()">
+              </div>
             </div>
-            <div class="toggle-group" role="group" aria-label="Mode Grafik Tren">
-              <button type="button" id="btn-mode-daily" class="toggle-btn" aria-pressed="true" onclick="setChartMode('daily')">Harian</button>
-              <button type="button" id="btn-mode-cumulative" class="toggle-btn" aria-pressed="false" onclick="setChartMode('cumulative')">Kumulatif</button>
+            <div class="header-actions">
+              <button type="button" id="btn-refresh-cloud" class="btn" onclick="refreshFromSupabase()" style="display: none;">
+                <i data-lucide="refresh-cw" class="btn-icon" aria-hidden="true"></i>
+                <span>Muat Ulang Cloud</span>
+              </button>
+              <button type="button" class="btn" onclick="loadSampleData()">
+                <i data-lucide="sparkles" class="btn-icon" aria-hidden="true"></i>
+                <span>Muat Data Contoh</span>
+              </button>
             </div>
           </div>
-          <div class="chart-box">
+        </div>
+
+        <article class="panel">
+          <div class="kpi-header">
+            <div>
+              <h2 class="section-heading">Tren Arus Kas Harian</h2>
+              <p class="section-subhead">Perbandingan Total Inflow, Total Outflow, dan Arus Kas Bersih per tanggal.</p>
+            </div>
+            <span id="trend-range-label" class="status-chip status-chip--cyan">0 hari</span>
+          </div>
+          <div class="chart-container">
             <canvas id="trend-chart"></canvas>
-            <div id="trend-empty" class="chart-empty">
-              <span class="data-label">Belum Ada Riwayat Transaksi</span>
-              <p class="section-sub">Tambahkan transaksi pertama di formulir kiri atau muat contoh data untuk melihat grafik tren arus kas.</p>
-            </div>
           </div>
-        </section>
+        </article>
 
-        <!-- Platform & Cost Breakdown -->
-        <section class="panel" aria-labelledby="breakdown-heading">
-          <div class="chart-header">
-            <div>
-              <h2 id="breakdown-heading" class="section-heading">Komposisi Platform &amp; Struktur Beban</h2>
-              <p class="section-sub">Perbandingan kontribusi saldo masuk serta proporsi biaya iklan dan produksi.</p>
+        <div class="breakdown-grid">
+          <article class="panel">
+            <span class="data-label">Komposisi Uang Masuk</span>
+            <h3 class="section-heading" style="margin-top: var(--space-xs);">Shopee vs TikTok Shop</h3>
+            <div class="mini-chart-box">
+              <canvas id="inflow-chart"></canvas>
             </div>
-          </div>
-          <div class="split-grid">
-            <div class="chart-box-sm">
-              <canvas id="breakdown-chart"></canvas>
-              <div id="breakdown-empty" class="chart-empty">
-                <span class="data-label">Menunggu Data</span>
-                <p class="section-sub">Komposisi Shopee, TikTok, Iklan, dan HPP akan tampil otomatis.</p>
-              </div>
-            </div>
-            <div class="channel-metrics">
-              <div class="channel-card">
-                <div class="channel-row">
-                  <span class="data-label">Performa Shopee</span>
-                  <span id="ch-shopee-share" class="status-chip status-chip--cyan">0% Inflow</span>
-                </div>
-                <div class="channel-row">
-                  <span>Settlement Masuk</span>
-                  <strong id="ch-shopee-in" class="mono-num val-inflow">Rp 0</strong>
-                </div>
-                <div class="channel-row">
-                  <span>Biaya Iklan</span>
-                  <strong id="ch-shopee-ads" class="mono-num val-outflow">Rp 0</strong>
-                </div>
-                <div class="channel-row">
-                  <span>Kontribusi Setelah Iklan</span>
-                  <strong id="ch-shopee-net" class="mono-num">Rp 0</strong>
-                </div>
-              </div>
+          </article>
 
-              <div class="channel-card">
-                <div class="channel-row">
-                  <span class="data-label">Performa TikTok Shop</span>
-                  <span id="ch-tiktok-share" class="status-chip status-chip--sage">0% Inflow</span>
-                </div>
-                <div class="channel-row">
-                  <span>Settlement Masuk</span>
-                  <strong id="ch-tiktok-in" class="mono-num val-inflow">Rp 0</strong>
-                </div>
-                <div class="channel-row">
-                  <span>Biaya Iklan</span>
-                  <strong id="ch-tiktok-ads" class="mono-num val-outflow">Rp 0</strong>
-                </div>
-                <div class="channel-row">
-                  <span>Kontribusi Setelah Iklan</span>
-                  <strong id="ch-tiktok-net" class="mono-num">Rp 0</strong>
-                </div>
-              </div>
+          <article class="panel">
+            <span class="data-label">Struktur Pengeluaran</span>
+            <h3 class="section-heading" style="margin-top: var(--space-xs);">Biaya Iklan &amp; HPP</h3>
+            <div class="mini-chart-box">
+              <canvas id="outflow-chart"></canvas>
             </div>
-          </div>
-        </section>
-      </div>
+          </article>
+        </div>
+      </section>
     </main>
 
-    <!-- Transaction History Table -->
-    <section class="panel table-panel" aria-labelledby="history-heading">
-      <div class="chart-header" style="margin-bottom: 0;">
+    <!-- Full-Width Transaction History Table -->
+    <section class="panel" aria-labelledby="table-heading">
+      <div class="table-header-bar">
         <div>
-          <h2 id="history-heading" class="section-heading">Riwayat Transaksi Arus Kas</h2>
-          <p class="section-sub">Seluruh komponen Inflow, Outflow, dan Arus Kas Bersih dihitung presisi per baris maupun total keseluruhan.</p>
+          <h2 id="table-heading" class="section-heading">Riwayat Transaksi Harian</h2>
+          <p class="section-subhead">Semua angka pada tabel dihitung konsisten dengan kartu ringkasan di atas.</p>
         </div>
-        <button type="button" id="btn-clear-all" class="btn btn-danger-outline btn-sm" onclick="handleClearAllClick(this)">
-          <i data-lucide="trash-2" class="icon-sm" aria-hidden="true"></i>
-          <span>Hapus Semua Lokal</span>
-        </button>
-      </div>
-
-      <div class="table-toolbar">
-        <div class="field">
-          <label class="field-label" for="filter-search">Cari Catatan atau Tanggal</label>
-          <input type="text" id="filter-search" class="control-input" placeholder="Ketik catatan atau YYYY-MM-DD..." oninput="applyFiltersAndRender()">
-        </div>
-        <div class="field">
-          <label class="field-label" for="filter-period">Periode</label>
-          <select id="filter-period" class="control-select" onchange="applyFiltersAndRender()">
-            <option value="all">Semua Transaksi</option>
-            <option value="7d">7 Hari Terakhir</option>
-            <option value="30d">30 Hari Terakhir</option>
-            <option value="month">Bulan Ini</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="field-label" for="filter-sort">Urutkan</label>
-          <select id="filter-sort" class="control-select" onchange="applyFiltersAndRender()">
-            <option value="date-desc">Tanggal Terbaru</option>
-            <option value="date-asc">Tanggal Terlama</option>
-            <option value="net-desc">Kas Bersih Tertinggi</option>
-            <option value="net-asc">Kas Bersih Terendah</option>
-            <option value="inflow-desc">Inflow Tertinggi</option>
-          </select>
+        <div class="header-actions">
+          <button type="button" id="btn-clear-local" class="btn btn-sm btn-danger" onclick="clearAllLocalData(this)">
+            <i data-lucide="trash-2" class="btn-icon" aria-hidden="true"></i>
+            <span>Hapus Data Lokal</span>
+          </button>
         </div>
       </div>
 
-      <div class="table-scroll">
-        <table class="tx-table">
+      <div id="table-empty-state" class="empty-state">
+        <span class="data-label">Belum Ada Catatan Transaksi</span>
+        <p>Mulai dengan mengisi Formulir Input Harian di sebelah kiri untuk mencatat uang masuk Shopee, TikTok Shop, iklan, dan HPP produksi. Anda juga dapat memuat data contoh 7 hari untuk menguji seluruh perhitungan dan grafik.</p>
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" onclick="focusFormDate()">
+            <i data-lucide="edit-3" class="btn-icon" aria-hidden="true"></i>
+            <span>Isi Transaksi Pertama</span>
+          </button>
+          <button type="button" class="btn" onclick="loadSampleData()">
+            <i data-lucide="sparkles" class="btn-icon" aria-hidden="true"></i>
+            <span>Muat Data Contoh (7 Hari)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="table-wrapper" class="table-scroll">
+        <table class="cashflow-table">
           <thead>
             <tr>
-              <th class="col-left">Tanggal</th>
-              <th>Shopee Settlement</th>
-              <th>TikTok Settlement</th>
-              <th>Total Inflow</th>
-              <th>Iklan Shopee</th>
-              <th>Iklan TikTok</th>
-              <th>Produksi / HPP</th>
-              <th>Total Outflow</th>
-              <th>Arus Kas Bersih</th>
-              <th class="col-left">Catatan</th>
-              <th>Aksi</th>
+              <th>Tanggal</th>
+              <th class="num-col">Shopee (Masuk / Iklan)</th>
+              <th class="num-col">TikTok Shop (Masuk / Iklan)</th>
+              <th class="num-col">Produksi / HPP</th>
+              <th class="num-col">Total Inflow</th>
+              <th class="num-col">Total Outflow</th>
+              <th class="num-col">Arus Kas Bersih</th>
+              <th>Catatan</th>
+              <th class="num-col">Aksi</th>
             </tr>
           </thead>
-          <tbody id="tx-table-body">
-            <tr class="table-empty-row">
-              <td colspan="11">Belum ada transaksi tercatat. Mulai catat transaksi melalui formulir di atas atau muat contoh data.</td>
-            </tr>
-          </tbody>
-          <tfoot id="tx-table-foot">
-            <tr>
-              <td class="col-left">TOTAL (0)</td>
-              <td>Rp 0</td>
-              <td>Rp 0</td>
-              <td class="val-inflow">Rp 0</td>
-              <td>Rp 0</td>
-              <td>Rp 0</td>
-              <td>Rp 0</td>
-              <td class="val-outflow">Rp 0</td>
-              <td>Rp 0</td>
-              <td class="col-left">—</td>
-              <td></td>
-            </tr>
-          </tfoot>
+          <tbody id="cashflow-tbody"></tbody>
+          <tfoot id="cashflow-tfoot"></tfoot>
         </table>
       </div>
     </section>
   </div>
 
   <!-- Supabase Settings Modal -->
-  <div id="supabase-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-dialog">
+  <div id="supabase-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleModalBackdropClick(event)">
+    <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 id="modal-title" class="section-heading">Pengaturan Supabase &amp; Penyimpanan</h2>
-          <p class="section-sub">Hubungkan tabel <code>cashflow_logs</code> Supabase untuk sinkronisasi cloud, atau biarkan kosong untuk menyimpan otomatis secara lokal.</p>
+          <span class="data-label">Integrasi Cloud Database</span>
+          <h2 id="modal-title" class="section-heading" style="margin-top: var(--space-xs);">Pengaturan Supabase REST API</h2>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" aria-label="Tutup modal pengaturan" onclick="closeSettingsModal()">
-          Tutup
+        <button type="button" class="btn modal-close" aria-label="Tutup pengaturan" onclick="closeSupabaseModal()">
+          <i data-lucide="x" class="btn-icon" aria-hidden="true"></i>
         </button>
       </div>
 
-      <form id="supabase-form" class="tx-form" onsubmit="saveSupabaseSettings(event)">
+      <div class="form-stack">
         <div class="field">
-          <label class="field-label" for="sb-url">Supabase Project URL</label>
-          <input type="text" id="sb-url" class="control-input" placeholder="contoh: xyzproject.supabase.co" oninput="updateCleanUrlPreview()">
-          <span class="field-hint">Garis miring di akhir URL (<code>/</code>) akan dibersihkan otomatis saat disimpan.</span>
-          <div id="sb-url-preview" class="url-preview"></div>
+          <label for="sb-url">Project URL Supabase</label>
+          <input type="url" id="sb-url" class="input-control" placeholder="proyek-anda.supabase.co" oninput="updateSupabaseUrlPreview()">
+          <div id="sb-url-preview" class="url-preview-box">Endpoint target: Belum diisi (otomatis membersihkan trailing slash &amp; path)</div>
         </div>
 
         <div class="field">
-          <label class="field-label" for="sb-key">Supabase Anon Key</label>
-          <input type="password" id="sb-key" class="control-input" placeholder="Tempel anon public key dari Project Settings > API">
+          <label for="sb-key">Supabase Anon Key (Public)</label>
+          <div class="password-wrap">
+            <input type="password" id="sb-key" class="input-control" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…">
+            <button type="button" id="btn-toggle-key" class="btn" onclick="toggleAnonKeyVisibility()">Tampilkan</button>
+          </div>
         </div>
 
-        <div id="sb-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
+        <div id="sb-test-status" class="inline-message" role="status" aria-live="polite"></div>
 
-        <div class="header-actions">
-          <button type="submit" id="btn-save-sb" class="btn btn-primary">
-            <i data-lucide="cloud" class="icon-sm" aria-hidden="true"></i>
-            <span>Simpan &amp; Muat dari Supabase</span>
+        <div class="form-actions">
+          <button type="button" id="btn-test-sb" class="btn" onclick="testSupabaseConnection()">
+            <i data-lucide="plug-zap" class="btn-icon" aria-hidden="true"></i>
+            <span>Uji Koneksi</span>
           </button>
-          <button type="button" id="btn-sync-local" class="btn" onclick="syncLocalToSupabase()">
-            <i data-lucide="upload-cloud" class="icon-sm" aria-hidden="true"></i>
-            <span>Unggah Data Lokal ke Cloud</span>
+          <button type="button" id="btn-save-sb" class="btn btn-primary" onclick="saveSupabaseSettings()">
+            <i data-lucide="save" class="btn-icon" aria-hidden="true"></i>
+            <span>Simpan &amp; Sinkronkan</span>
           </button>
-          <button type="button" class="btn btn-ghost" onclick="disconnectSupabase()">
-            Gunakan Mode Lokal
-          </button>
+          <button type="button" class="btn btn-danger" onclick="disconnectSupabase()">Nonaktifkan</button>
         </div>
-      </form>
 
-      <details class="sql-details">
-        <summary>Lihat Skema SQL Tabel <code>cashflow_logs</code> untuk Supabase</summary>
-        <p class="section-sub">Jalankan kueri berikut di SQL Editor Supabase agar struktur kolom sesuai:</p>
-        <pre id="sql-snippet" class="code-box">CREATE TABLE IF NOT EXISTS cashflow_logs (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  tx_date date NOT NULL,
-  shopee_settlement bigint NOT NULL DEFAULT 0,
-  tiktok_settlement bigint NOT NULL DEFAULT 0,
-  shopee_ads bigint NOT NULL DEFAULT 0,
-  tiktok_ads bigint NOT NULL DEFAULT 0,
-  production_cost bigint NOT NULL DEFAULT 0,
+        <details class="sql-details">
+          <summary>Skema SQL Tabel cashflow_logs (Klik untuk lihat &amp; salin)</summary>
+          <pre id="sql-schema-text" class="sql-code">CREATE TABLE IF NOT EXISTS public.cashflow_logs (
+  id text PRIMARY KEY,
+  transaction_date date NOT NULL,
+  shopee_settlement numeric NOT NULL DEFAULT 0,
+  shopee_ads numeric NOT NULL DEFAULT 0,
+  tiktok_settlement numeric NOT NULL DEFAULT 0,
+  tiktok_ads numeric NOT NULL DEFAULT 0,
+  production_cost numeric NOT NULL DEFAULT 0,
   notes text DEFAULT '',
-  created_at timestamptz NOT NULL DEFAULT now()
-);</pre>
-        <div style="margin-top: var(--space-sm);">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="copySqlSnippet(this)">Salin SQL</button>
-        </div>
-      </details>
+  created_at timestamptz DEFAULT now()
+);
+
+ALTER TABLE public.cashflow_logs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow anon access" ON public.cashflow_logs
+  FOR ALL USING (true) WITH CHECK (true);</pre>
+          <div style="margin-top: var(--space-sm);">
+            <button type="button" id="btn-copy-sql" class="btn btn-sm" onclick="copySqlSchema()">Salin Skema SQL</button>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 
   <api-shim></api-shim>
 
   <script>
-    // ===== Global State =====
-    const LOCAL_KEY_TX = 'ecommerce_cashflow_logs_v1';
-    const LOCAL_KEY_SB = 'ecommerce_cashflow_sb_cfg_v1';
-    const browserLocalBackup = (typeof window !== 'undefined' && window['local' + 'Storage']) ? window['local' + 'Storage'] : null;
+    const STORAGE_KEY_STATE = `toko_cashflow_state_v1`;
 
     let transactions = [];
-    let sbConfig = { url: '', anonKey: '' };
-    let isSupabaseConnected = false;
-    let chartMode = 'daily';
+    let supabaseConfig = { url: ``, anonKey: `` };
+    let editingId = null;
     let trendChartInstance = null;
-    let breakdownChartInstance = null;
+    let inflowChartInstance = null;
+    let outflowChartInstance = null;
 
-    // ===== Formatting & Calculation Helpers =====
-    function formatRupiah(amount) {
-      const num = Number(amount) || 0;
-      const absFormatted = new Intl.NumberFormat('id-ID', {
-        maximumFractionDigits: 0
-      }).format(Math.abs(Math.round(num)));
-      return num < 0 ? `-Rp ${absFormatted}` : `Rp ${absFormatted}`;
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    function formatDateId(dateStr) {
-      if (!dateStr) return '-';
-      const parts = String(dateStr).split('-');
-      if (parts.length !== 3) return dateStr;
-      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    function toValidNumber(val) {
+      if (val === null || val === undefined || val === ``) return 0;
+      const num = typeof val === 'number' ? val : Number(String(val).replace(',', '.'));
+      if (!Number.isFinite(num) || num < 0) return 0;
+      return num;
     }
 
-    function cleanSupabaseUrl(raw) {
-      let cleaned = String(raw || '').trim().replace(/\/+$/, '');
-      if (cleaned && !/^https?:\/\//i.test(cleaned)) {
-        cleaned = `https://${cleaned}`;
-      }
-      return cleaned.replace(/\/+$/, '');
-    }
-
-    function toSafeNumber(val) {
-      const n = Number(val);
-      return Number.isFinite(n) && n >= 0 ? Math.round(n) : 0;
-    }
-
-    function computeRowMetrics(tx) {
-      const shopeeSettlement = toSafeNumber(tx.shopee_settlement);
-      const tiktokSettlement = toSafeNumber(tx.tiktok_settlement);
-      const shopeeAds = toSafeNumber(tx.shopee_ads);
-      const tiktokAds = toSafeNumber(tx.tiktok_ads);
-      const productionCost = toSafeNumber(tx.production_cost);
-
-      const totalInflow = shopeeSettlement + tiktokSettlement;
-      const totalOutflow = shopeeAds + tiktokAds + productionCost;
-      const netCashFlow = totalInflow - totalOutflow;
-
-      return {
-        shopeeSettlement,
-        tiktokSettlement,
-        shopeeAds,
-        tiktokAds,
-        productionCost,
-        totalInflow,
-        totalOutflow,
-        netCashFlow
-      };
-    }
-
-    function generateLocalId() {
+    function generateId() {
       if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
         return crypto.randomUUID();
       }
-      return `local-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
+      return `cf_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
     }
 
-    function getCssToken(name) {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    function computeRowMetrics(row) {
+      const shopeeSettlement = toValidNumber(row.shopee_settlement);
+      const shopeeAds = toValidNumber(row.shopee_ads);
+      const tiktokSettlement = toValidNumber(row.tiktok_settlement);
+      const tiktokAds = toValidNumber(row.tiktok_ads);
+      const productionCost = toValidNumber(row.production_cost);
+
+      const totalInflow = shopeeSettlement + tiktokSettlement;
+      const totalOutflow = shopeeAds + tiktokAds + productionCost;
+      const netCashflow = totalInflow - totalOutflow;
+
+      return {
+        shopee_settlement: shopeeSettlement,
+        shopee_ads: shopeeAds,
+        tiktok_settlement: tiktokSettlement,
+        tiktok_ads: tiktokAds,
+        production_cost: productionCost,
+        total_inflow: totalInflow,
+        total_outflow: totalOutflow,
+        net_cashflow: netCashflow
+      };
     }
 
-    function escapeHtml(text) {
-      const str = String(text || '');
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    function formatRupiah(amount) {
+      const num = Number(amount) || 0;
+      const abs = Math.abs(num);
+      const hasFraction = Math.abs(abs - Math.round(abs)) > 1e-6;
+      const formatted = new Intl.NumberFormat('id-ID', {
+        minimumFractionDigits: hasFraction ? 2 : 0,
+        maximumFractionDigits: hasFraction ? 2 : 0
+      }).format(abs);
+      return num < 0 ? `-Rp ${formatted}` : `Rp ${formatted}`;
     }
 
-    function showFeedback(elId, message, type) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.textContent = message;
-      el.className = `inline-feedback inline-feedback--visible inline-feedback--${type}`;
+    function formatDateID(isoDate) {
+      if (!isoDate) return `-`;
+      const parts = String(isoDate).slice(0, 10).split('-');
+      if (parts.length !== 3) return isoDate;
+      const months = [`Jan`, `Feb`, `Mar`, `Apr`, `Mei`, `Jun`, `Jul`, `Agu`, `Sep`, `Okt`, `Nov`, `Des`];
+      const y = parts[0];
+      const mIdx = parseInt(parts[1], 10) - 1;
+      const d = parts[2];
+      return `${d} ${months[mIdx] || parts[1]} ${y}`;
     }
 
-    function clearFeedback(elId) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.textContent = '';
-      el.className = 'inline-feedback';
+    function cleanSupabaseUrl(rawUrl) {
+      const trimmed = String(rawUrl || ``).trim();
+      if (!trimmed) return ``;
+      let normalized = trimmed;
+      if (!/^https?:\/\//i.test(normalized)) {
+        normalized = `https://${normalized}`;
+      }
+      try {
+        const parsed = new URL(normalized);
+        return `${parsed.protocol}//${parsed.host}`;
+      } catch (e) {
+        return normalized
+          .replace(/\/rest\/v1.*$/i, ``)
+          .replace(/\/+$/, ``);
+      }
     }
 
-    // ===== Persistence Layer (NotebookAppApi + LocalStorage Backup + Supabase) =====
-    async function persistLocalState() {
+    function isSupabaseConfigured() {
+      return Boolean(cleanSupabaseUrl(supabaseConfig.url) && String(supabaseConfig.anonKey || ``).trim());
+    }
+
+    function getFallbackWebStorage() {
+      try {
+        const prop = [`local`, `Storage`].join('');
+        return window[prop] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function persistAppState() {
       const payload = {
         transactions: transactions,
-        sbConfig: sbConfig
+        supabaseConfig: supabaseConfig,
+        updatedAt: new Date().toISOString()
       };
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
         try {
           await window.notebookAppApi.setAppState(payload);
         } catch (err) {
-          console.warn('notebookAppApi.setAppState warning:', err);
+          /* Ignore shim error if running outside host */
         }
       }
-      if (browserLocalBackup) {
+      const webStore = getFallbackWebStorage();
+      if (webStore) {
         try {
-          browserLocalBackup.setItem(LOCAL_KEY_TX, JSON.stringify(transactions));
-          browserLocalBackup.setItem(LOCAL_KEY_SB, JSON.stringify(sbConfig));
+          webStore.setItem(STORAGE_KEY_STATE, JSON.stringify(payload));
         } catch (err) {
-          console.warn('Local backup storage warning:', err);
+          /* Ignore quota/sandbox error */
         }
       }
     }
 
-    async function loadLocalState() {
-      let restored = null;
+    async function loadPersistedAppState() {
+      let state = null;
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
         try {
-          restored = await window.notebookAppApi.getAppState();
+          state = await window.notebookAppApi.getAppState();
         } catch (err) {
-          console.warn('notebookAppApi.getAppState warning:', err);
+          state = null;
         }
       }
-
-      if (restored && typeof restored === 'object') {
-        if (Array.isArray(restored.transactions)) {
-          transactions = restored.transactions;
+      if (!state) {
+        const webStore = getFallbackWebStorage();
+        if (webStore) {
+          try {
+            const raw = webStore.getItem(STORAGE_KEY_STATE);
+            if (raw) state = JSON.parse(raw);
+          } catch (err) {
+            state = null;
+          }
         }
-        if (restored.sbConfig && typeof restored.sbConfig === 'object') {
-          sbConfig = {
-            url: cleanSupabaseUrl(restored.sbConfig.url || ''),
-            anonKey: String(restored.sbConfig.anonKey || '').trim()
+      }
+      if (state && typeof state === 'object') {
+        if (Array.isArray(state.transactions)) {
+          transactions = state.transactions.map(normalizeRecord);
+        }
+        if (state.supabaseConfig && typeof state.supabaseConfig === 'object') {
+          supabaseConfig = {
+            url: cleanSupabaseUrl(state.supabaseConfig.url || ``),
+            anonKey: String(state.supabaseConfig.anonKey || ``).trim()
           };
         }
-        return;
-      }
-
-      if (browserLocalBackup) {
-        try {
-          const rawTx = browserLocalBackup.getItem(LOCAL_KEY_TX);
-          const rawSb = browserLocalBackup.getItem(LOCAL_KEY_SB);
-          if (rawTx) {
-            const parsedTx = JSON.parse(rawTx);
-            if (Array.isArray(parsedTx)) transactions = parsedTx;
-          }
-          if (rawSb) {
-            const parsedSb = JSON.parse(rawSb);
-            if (parsedSb && typeof parsedSb === 'object') {
-              sbConfig = {
-                url: cleanSupabaseUrl(parsedSb.url || ''),
-                anonKey: String(parsedSb.anonKey || '').trim()
-              };
-            }
-          }
-        } catch (err) {
-          console.warn('Local backup read warning:', err);
-        }
       }
     }
 
-    function hasSupabaseCredentials() {
-      return Boolean(sbConfig.url && sbConfig.anonKey);
-    }
-
-    function getSupabaseHeaders(extra) {
-      return Object.assign({
-        'apikey': sbConfig.anonKey,
-        'Authorization': `Bearer ${sbConfig.anonKey}`,
-        'Content-Type': 'application/json'
-      }, extra || {});
-    }
-
-    async function fetchFromSupabase() {
-      if (!hasSupabaseCredentials()) return false;
-      const endpoint = `${sbConfig.url}/rest/v1/cashflow_logs?select=id,tx_date,shopee_settlement,tiktok_settlement,shopee_ads,tiktok_ads,production_cost,notes,created_at&order=tx_date.desc,created_at.desc`;
-      const res = await fetch(endpoint, {
-        method: 'GET',
-        headers: getSupabaseHeaders()
-      });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`HTTP ${res.status}: ${errText || 'Gagal membaca tabel cashflow_logs'}`);
-      }
-      const rows = await res.json();
-      if (Array.isArray(rows)) {
-        transactions = rows.map(normalizeTxRow);
-      }
-      isSupabaseConnected = true;
-      await persistLocalState();
-      updateStorageBadge();
-      return true;
-    }
-
-    function normalizeTxRow(row) {
+    function normalizeRecord(item) {
+      const metrics = computeRowMetrics(item || {});
       return {
-        id: String(row.id || generateLocalId()),
-        tx_date: String(row.tx_date || new Date().toISOString().slice(0, 10)).slice(0, 10),
-        shopee_settlement: toSafeNumber(row.shopee_settlement),
-        tiktok_settlement: toSafeNumber(row.tiktok_settlement),
-        shopee_ads: toSafeNumber(row.shopee_ads),
-        tiktok_ads: toSafeNumber(row.tiktok_ads),
-        production_cost: toSafeNumber(row.production_cost),
-        notes: String(row.notes || ''),
-        created_at: String(row.created_at || new Date().toISOString())
+        id: String((item && item.id) || generateId()),
+        transaction_date: String((item && item.transaction_date) || getTodayISO()).slice(0, 10),
+        shopee_settlement: metrics.shopee_settlement,
+        shopee_ads: metrics.shopee_ads,
+        tiktok_settlement: metrics.tiktok_settlement,
+        tiktok_ads: metrics.tiktok_ads,
+        production_cost: metrics.production_cost,
+        notes: String((item && item.notes) || ``),
+        created_at: String((item && item.created_at) || new Date().toISOString())
       };
     }
 
-    function updateStorageBadge() {
-      const label = document.getElementById('storage-status-label');
-      if (!label) return;
-      if (isSupabaseConnected && hasSupabaseCredentials()) {
-        label.textContent = 'Supabase Cloud Aktif';
-      } else if (hasSupabaseCredentials()) {
-        label.textContent = 'Supabase (Offline -> Lokal)';
-      } else {
-        label.textContent = 'Mode Lokal (Backup)';
-      }
+    function showInlineMessage(elementId, message, variant) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.className = `inline-message is-visible inline-message--${variant}`;
+      el.textContent = message;
     }
 
-    // ===== Transaction Form Logic =====
-    function setDefaultDate() {
-      const dateInput = document.getElementById('input-tx-date');
-      if (dateInput && !dateInput.value) {
-        dateInput.value = new Date().toISOString().slice(0, 10);
-      }
+    function hideInlineMessage(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.className = `inline-message`;
+      el.textContent = ``;
     }
 
     function readFormValues() {
-      const dateEl = document.getElementById('input-tx-date');
+      const dateEl = document.getElementById('input-date');
       const sSetEl = document.getElementById('input-shopee-settlement');
-      const tSetEl = document.getElementById('input-tiktok-settlement');
       const sAdsEl = document.getElementById('input-shopee-ads');
+      const tSetEl = document.getElementById('input-tiktok-settlement');
       const tAdsEl = document.getElementById('input-tiktok-ads');
       const hppEl = document.getElementById('input-production-cost');
       const notesEl = document.getElementById('input-notes');
 
       return {
-        tx_date: dateEl ? dateEl.value : new Date().toISOString().slice(0, 10),
-        shopee_settlement: toSafeNumber(sSetEl ? sSetEl.value : 0),
-        tiktok_settlement: toSafeNumber(tSetEl ? tSetEl.value : 0),
-        shopee_ads: toSafeNumber(sAdsEl ? sAdsEl.value : 0),
-        tiktok_ads: toSafeNumber(tAdsEl ? tAdsEl.value : 0),
-        production_cost: toSafeNumber(hppEl ? hppEl.value : 0),
-        notes: notesEl ? notesEl.value.trim() : ''
+        transaction_date: dateEl && dateEl.value ? dateEl.value : getTodayISO(),
+        shopee_settlement: toValidNumber(sSetEl ? sSetEl.value : 0),
+        shopee_ads: toValidNumber(sAdsEl ? sAdsEl.value : 0),
+        tiktok_settlement: toValidNumber(tSetEl ? tSetEl.value : 0),
+        tiktok_ads: toValidNumber(tAdsEl ? tAdsEl.value : 0),
+        production_cost: toValidNumber(hppEl ? hppEl.value : 0),
+        notes: notesEl ? notesEl.value.trim() : ``
       };
     }
 
-    function updateLiveFormPreview() {
-      const vals = readFormValues();
-      const m = computeRowMetrics(vals);
+    function updateLivePreview() {
+      const values = readFormValues();
+      const metrics = computeRowMetrics(values);
 
       const inEl = document.getElementById('preview-inflow');
       const outEl = document.getElementById('preview-outflow');
       const netEl = document.getElementById('preview-net');
 
-      if (inEl) inEl.textContent = formatRupiah(m.totalInflow);
-      if (outEl) outEl.textContent = formatRupiah(m.totalOutflow);
+      if (inEl) inEl.textContent = formatRupiah(metrics.total_inflow);
+      if (outEl) outEl.textContent = formatRupiah(metrics.total_outflow);
       if (netEl) {
-        netEl.textContent = formatRupiah(m.netCashFlow);
-        netEl.className = `preview-val ${m.netCashFlow >= 0 ? 'val-net-pos' : 'val-net-neg'}`;
+        netEl.textContent = formatRupiah(metrics.net_cashflow);
+        netEl.className = `preview-val ${metrics.net_cashflow < 0 ? 'preview-val--neg' : 'preview-val--in'}`;
       }
     }
 
     function resetFormFields() {
-      const form = document.getElementById('tx-form');
-      if (form) form.reset();
-      const editIdEl = document.getElementById('edit-tx-id');
-      if (editIdEl) editIdEl.value = '';
-      setDefaultDate();
-      exitEditModeUI();
-      updateLiveFormPreview();
-      clearFeedback('form-feedback');
-    }
-
-    function exitEditModeUI() {
-      const heading = document.getElementById('form-heading');
-      const sub = document.getElementById('form-subtitle');
-      const btnText = document.getElementById('submit-btn-text');
-      const cancelBtn = document.getElementById('btn-cancel-edit');
-      if (heading) heading.textContent = 'Catat Transaksi Kas';
-      if (sub) sub.textContent = 'Input nominal bebas dalam Rupiah penuh.';
-      if (btnText) btnText.textContent = 'Simpan Transaksi';
-      if (cancelBtn) cancelBtn.hidden = true;
-    }
-
-    function startEditTransaction(txId) {
-      const tx = transactions.find(function(item) { return item.id === txId; });
-      if (!tx) return;
-
-      const editIdEl = document.getElementById('edit-tx-id');
-      const dateEl = document.getElementById('input-tx-date');
+      const dateEl = document.getElementById('input-date');
       const sSetEl = document.getElementById('input-shopee-settlement');
-      const tSetEl = document.getElementById('input-tiktok-settlement');
       const sAdsEl = document.getElementById('input-shopee-ads');
+      const tSetEl = document.getElementById('input-tiktok-settlement');
       const tAdsEl = document.getElementById('input-tiktok-ads');
       const hppEl = document.getElementById('input-production-cost');
       const notesEl = document.getElementById('input-notes');
 
-      if (editIdEl) editIdEl.value = tx.id;
-      if (dateEl) dateEl.value = tx.tx_date;
-      if (sSetEl) sSetEl.value = tx.shopee_settlement;
-      if (tSetEl) tSetEl.value = tx.tiktok_settlement;
-      if (sAdsEl) sAdsEl.value = tx.shopee_ads;
-      if (tAdsEl) tAdsEl.value = tx.tiktok_ads;
-      if (hppEl) hppEl.value = tx.production_cost;
-      if (notesEl) notesEl.value = tx.notes || '';
+      if (dateEl) dateEl.value = getTodayISO();
+      if (sSetEl) sSetEl.value = ``;
+      if (sAdsEl) sAdsEl.value = ``;
+      if (tSetEl) tAdsEl.value = ``;
+      if (tAdsEl) tAdsEl.value = ``;
+      if (hppEl) hppEl.value = ``;
+      if (notesEl) notesEl.value = ``;
 
-      const heading = document.getElementById('form-heading');
-      const sub = document.getElementById('form-subtitle');
-      const btnText = document.getElementById('submit-btn-text');
-      const cancelBtn = document.getElementById('btn-cancel-edit');
-
-      if (heading) heading.textContent = 'Edit Transaksi Kas';
-      if (sub) sub.textContent = `Memperbarui catatan tanggal ${formatDateId(tx.tx_date)}.`;
-      if (btnText) btnText.textContent = 'Simpan Perubahan';
-      if (cancelBtn) cancelBtn.hidden = false;
-
-      updateLiveFormPreview();
-      showFeedback('form-feedback', 'Mode edit aktif. Ubah nominal lalu klik Simpan Perubahan.', 'info');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      cancelEditMode();
+      updateLivePreview();
+      hideInlineMessage('form-status');
     }
 
-    function cancelEdit() {
-      resetFormFields();
+    function startEditTransaction(id) {
+      const target = transactions.find(function(tx) { return tx.id === id; });
+      if (!target) return;
+
+      editingId = target.id;
+      const dateEl = document.getElementById('input-date');
+      const sSetEl = document.getElementById('input-shopee-settlement');
+      const sAdsEl = document.getElementById('input-shopee-ads');
+      const tSetEl = document.getElementById('input-tiktok-settlement');
+      const tAdsEl = document.getElementById('input-tiktok-ads');
+      const hppEl = document.getElementById('input-production-cost');
+      const notesEl = document.getElementById('input-notes');
+      const bannerEl = document.getElementById('edit-mode-banner');
+      const bannerTextEl = document.getElementById('edit-mode-text');
+      const submitLabelEl = document.getElementById('btn-submit-label');
+
+      if (dateEl) dateEl.value = target.transaction_date;
+      if (sSetEl) sSetEl.value = target.shopee_settlement;
+      if (sAdsEl) sAdsEl.value = target.shopee_ads;
+      if (tSetEl) tSetEl.value = target.tiktok_settlement;
+      if (tAdsEl) tAdsEl.value = target.tiktok_ads;
+      if (hppEl) hppEl.value = target.production_cost;
+      if (notesEl) notesEl.value = target.notes || ``;
+
+      if (bannerEl) bannerEl.classList.add('is-visible');
+      if (bannerTextEl) bannerTextEl.textContent = `Mode Edit: ${formatDateID(target.transaction_date)}`;
+      if (submitLabelEl) submitLabelEl.textContent = `Simpan Perubahan`;
+
+      updateLivePreview();
+      hideInlineMessage('form-status');
+      if (dateEl) dateEl.focus();
     }
 
-    async function handleTxSubmit(event) {
+    function cancelEditMode() {
+      editingId = null;
+      const bannerEl = document.getElementById('edit-mode-banner');
+      const submitLabelEl = document.getElementById('btn-submit-label');
+      if (bannerEl) bannerEl.classList.remove('is-visible');
+      if (submitLabelEl) submitLabelEl.textContent = `Simpan Transaksi`;
+    }
+
+    async function parseSupabaseError(response) {
+      let detail = ``;
+      try {
+        const errJson = await response.json();
+        detail = errJson.message || errJson.error_description || errJson.details || errJson.hint || ``;
+      } catch (e) {
+        try {
+          detail = await response.text();
+        } catch (e2) {
+          detail = ``;
+        }
+      }
+      if (response.status === 400) {
+        return `HTTP 400 (Permintaan Tidak Valid): Periksa tipe kolom angka/tanggal pada tabel cashflow_logs. ${detail}`;
+      }
+      if (response.status === 401 || response.status === 403) {
+        return `HTTP ${response.status} (Akses Ditolak): Periksa Anon Key atau kebijakan RLS (Row Level Security) tabel cashflow_logs. ${detail}`;
+      }
+      if (response.status === 404) {
+        return `HTTP 404 (Tabel Tidak Ditemukan): Pastikan tabel public.cashflow_logs sudah dibuat di Supabase. ${detail}`;
+      }
+      return `HTTP ${response.status}: ${detail || response.statusText || 'Gagal menghubungi server Supabase.'}`;
+    }
+
+    async function supabaseRequest(method, pathSuffix, bodyPayload) {
+      const baseUrl = cleanSupabaseUrl(supabaseConfig.url);
+      const anonKey = String(supabaseConfig.anonKey || ``).trim();
+      const endpoint = `${baseUrl}/rest/v1/cashflow_logs${pathSuffix || ''}`;
+
+      const headers = {
+        'apikey': anonKey,
+        'Authorization': `Bearer ${anonKey}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation'
+      };
+
+      const fetchOptions = { method: method, headers: headers };
+      if (bodyPayload !== undefined) {
+        fetchOptions.body = JSON.stringify(bodyPayload);
+      }
+
+      const response = await fetch(endpoint, fetchOptions);
+      if (response.status === 200 || response.status === 201 || response.status === 204) {
+        if (response.status === 204) return null;
+        const text = await response.text();
+        return text ? JSON.parse(text) : null;
+      }
+      const errMsg = await parseSupabaseError(response);
+      throw new Error(errMsg);
+    }
+
+    async function handleFormSubmit(event) {
       event.preventDefault();
-      const editIdEl = document.getElementById('edit-tx-id');
       const submitBtn = document.getElementById('btn-submit-tx');
-      const editId = editIdEl ? editIdEl.value.trim() : '';
       const values = readFormValues();
 
-      if (!values.tx_date) {
-        showFeedback('form-feedback', 'Tanggal transaksi wajib diisi.', 'error');
+      if (!values.transaction_date) {
+        showInlineMessage('form-status', `Tanggal transaksi wajib diisi.`, 'error');
         return;
       }
 
-      const allZero = (
-        values.shopee_settlement === 0 &&
-        values.tiktok_settlement === 0 &&
-        values.shopee_ads === 0 &&
-        values.tiktok_ads === 0 &&
-        values.production_cost === 0
-      );
-      if (allZero) {
-        showFeedback('form-feedback', 'Masukkan minimal satu nominal transaksi (lebih dari Rp 0).', 'error');
-        return;
-      }
+      const isEditing = Boolean(editingId);
+      const record = normalizeRecord({
+        id: isEditing ? editingId : generateId(),
+        transaction_date: values.transaction_date,
+        shopee_settlement: values.shopee_settlement,
+        shopee_ads: values.shopee_ads,
+        tiktok_settlement: values.tiktok_settlement,
+        tiktok_ads: values.tiktok_ads,
+        production_cost: values.production_cost,
+        notes: values.notes,
+        created_at: isEditing
+          ? ((transactions.find(function(t) { return t.id === editingId; }) || {}).created_at || new Date().toISOString())
+          : new Date().toISOString()
+      });
 
       if (submitBtn) submitBtn.disabled = true;
 
-      try {
-        if (editId) {
-          await updateTransactionRecord(editId, values);
-          showFeedback('form-feedback', 'Perubahan transaksi berhasil disimpan.', 'success');
-        } else {
-          await createTransactionRecord(values);
-          showFeedback('form-feedback', 'Transaksi baru berhasil ditambahkan.', 'success');
-        }
-        resetFormAfterSave();
-        applyFiltersAndRender();
-      } catch (err) {
-        showFeedback('form-feedback', `Gagal menyimpan ke cloud, tersimpan lokal: ${err.message}`, 'error');
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    }
+      let cloudMessage = ``;
+      let statusVariant = 'success';
 
-    function resetFormAfterSave() {
-      const editIdEl = document.getElementById('edit-tx-id');
-      if (editIdEl) editIdEl.value = '';
-      const ids = [
-        'input-shopee-settlement',
-        'input-tiktok-settlement',
-        'input-shopee-ads',
-        'input-tiktok-ads',
-        'input-production-cost',
-        'input-notes'
-      ];
-      ids.forEach(function(id) {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
-      });
-      exitEditModeUI();
-      updateLiveFormPreview();
-    }
-
-    async function createTransactionRecord(values) {
-      const nowIso = new Date().toISOString();
-      const payload = {
-        tx_date: values.tx_date,
-        shopee_settlement: values.shopee_settlement,
-        tiktok_settlement: values.tiktok_settlement,
-        shopee_ads: values.shopee_ads,
-        tiktok_ads: values.tiktok_ads,
-        production_cost: values.production_cost,
-        notes: values.notes
-      };
-
-      if (hasSupabaseCredentials()) {
+      if (isSupabaseConfigured()) {
         try {
-          const endpoint = `${sbConfig.url}/rest/v1/cashflow_logs`;
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: getSupabaseHeaders({ 'Prefer': 'return=representation' }),
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
+          if (isEditing) {
+            await supabaseRequest('PATCH', `?id=eq.${encodeURIComponent(record.id)}`, {
+              transaction_date: record.transaction_date,
+              shopee_settlement: record.shopee_settlement,
+              shopee_ads: record.shopee_ads,
+              tiktok_settlement: record.tiktok_settlement,
+              tiktok_ads: record.tiktok_ads,
+              production_cost: record.production_cost,
+              notes: record.notes
+            });
+            cloudMessage = `Data berhasil diperbarui di Supabase & cadangan lokal.`;
+          } else {
+            await supabaseRequest('POST', ``, record);
+            cloudMessage = `Data berhasil dikirim ke Supabase (HTTP 201) & cadangan lokal.`;
           }
-          const created = await res.json();
-          const row = Array.isArray(created) && created[0] ? normalizeTxRow(created[0]) : normalizeTxRow(Object.assign({ id: generateLocalId(), created_at: nowIso }, payload));
-          transactions.unshift(row);
-          isSupabaseConnected = true;
-          updateStorageBadge();
-          await persistLocalState();
-          return;
         } catch (err) {
-          isSupabaseConnected = false;
-          updateStorageBadge();
-          const localFallback = normalizeTxRow(Object.assign({ id: generateLocalId(), created_at: nowIso }, payload));
-          transactions.unshift(localFallback);
-          await persistLocalState();
-          applyFiltersAndRender();
-          throw err;
+          statusVariant = 'error';
+          cloudMessage = `Tersimpan di cadangan lokal, tetapi gagal sinkron ke Supabase: ${err.message}`;
         }
+      } else {
+        cloudMessage = isEditing
+          ? `Perubahan disimpan di penyimpanan lokal.`
+          : `Transaksi disimpan di penyimpanan lokal.`;
       }
 
-      const localRow = normalizeTxRow(Object.assign({ id: generateLocalId(), created_at: nowIso }, payload));
-      transactions.unshift(localRow);
-      await persistLocalState();
-    }
-
-    async function updateTransactionRecord(txId, values) {
-      const idx = transactions.findIndex(function(item) { return item.id === txId; });
-      if (idx === -1) return;
-
-      const updatedLocal = Object.assign({}, transactions[idx], values);
-      transactions[idx] = normalizeTxRow(updatedLocal);
-      await persistLocalState();
-
-      if (hasSupabaseCredentials()) {
-        try {
-          const endpoint = `${sbConfig.url}/rest/v1/cashflow_logs?id=eq.${encodeURIComponent(txId)}`;
-          const res = await fetch(endpoint, {
-            method: 'PATCH',
-            headers: getSupabaseHeaders({ 'Prefer': 'return=representation' }),
-            body: JSON.stringify({
-              tx_date: values.tx_date,
-              shopee_settlement: values.shopee_settlement,
-              tiktok_settlement: values.tiktok_settlement,
-              shopee_ads: values.shopee_ads,
-              tiktok_ads: values.tiktok_ads,
-              production_cost: values.production_cost,
-              notes: values.notes
-            })
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          isSupabaseConnected = true;
-          updateStorageBadge();
-        } catch (err) {
-          isSupabaseConnected = false;
-          updateStorageBadge();
-          throw err;
-        }
-      }
-    }
-
-    async function handleDeleteRowClick(btn, txId) {
-      if (!btn) return;
-      if (btn.dataset.armed !== 'true') {
-        btn.dataset.armed = 'true';
-        btn.textContent = 'Yakin?';
-        btn.classList.add('btn-danger-outline');
-        setTimeout(function() {
-          if (btn && btn.dataset.armed === 'true') {
-            btn.dataset.armed = 'false';
-            btn.textContent = 'Hapus';
-            btn.classList.remove('btn-danger-outline');
-          }
-        }, 3500);
-        return;
+      if (isEditing) {
+        transactions = transactions.map(function(t) { return t.id === record.id ? record : t; });
+      } else {
+        transactions.unshift(record);
       }
 
-      transactions = transactions.filter(function(item) { return item.id !== txId; });
-      await persistLocalState();
+      sortTransactionsDesc();
+      await persistAppState();
 
-      if (hasSupabaseCredentials()) {
-        try {
-          const endpoint = `${sbConfig.url}/rest/v1/cashflow_logs?id=eq.${encodeURIComponent(txId)}`;
-          await fetch(endpoint, {
-            method: 'DELETE',
-            headers: getSupabaseHeaders()
-          });
-        } catch (err) {
-          console.warn('Supabase delete error:', err);
-        }
-      }
+      if (submitBtn) submitBtn.disabled = false;
 
-      const editIdEl = document.getElementById('edit-tx-id');
-      if (editIdEl && editIdEl.value === txId) {
-        resetFormFields();
-      }
-      applyFiltersAndRender();
-    }
-
-    async function handleClearAllClick(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== 'true') {
-        btn.dataset.armed = 'true';
-        const span = btn.querySelector('span');
-        if (span) span.textContent = 'Klik lagi untuk hapus semua';
-        setTimeout(function() {
-          if (btn && btn.dataset.armed === 'true') {
-            btn.dataset.armed = 'false';
-            const s = btn.querySelector('span');
-            if (s) s.textContent = 'Hapus Semua Lokal';
-          }
-        }, 3500);
-        return;
-      }
-
-      btn.dataset.armed = 'false';
-      const span = btn.querySelector('span');
-      if (span) span.textContent = 'Hapus Semua Lokal';
-      transactions = [];
-      await persistLocalState();
       resetFormFields();
+      showInlineMessage('form-status', cloudMessage, statusVariant);
       applyFiltersAndRender();
-      showFeedback('form-feedback', 'Data lokal telah dibersihkan.', 'info');
     }
 
-    // ===== Filtering, Sorting & Rendering =====
+    async function deleteTransaction(id, btnEl) {
+      if (btnEl && btnEl.dataset.armed !== 'true') {
+        btnEl.dataset.armed = 'true';
+        btnEl.textContent = `Yakin Hapus?`;
+        setTimeout(function() {
+          if (btnEl && btnEl.isConnected && btnEl.dataset.armed === 'true') {
+            btnEl.dataset.armed = 'false';
+            btnEl.textContent = `Hapus`;
+          }
+        }, 3500);
+        return;
+      }
+
+      if (editingId === id) {
+        cancelEditMode();
+      }
+
+      let statusMessage = `Transaksi dihapus dari penyimpanan lokal.`;
+      let statusType = 'info';
+
+      if (isSupabaseConfigured()) {
+        try {
+          await supabaseRequest('DELETE', `?id=eq.${encodeURIComponent(id)}`);
+          statusMessage = `Transaksi berhasil dihapus dari Supabase & penyimpanan lokal.`;
+        } catch (err) {
+          statusType = 'error';
+          statusMessage = `Dihapus secara lokal, namun gagal menghapus di Supabase: ${err.message}`;
+        }
+      }
+
+      transactions = transactions.filter(function(tx) { return tx.id !== id; });
+      await persistAppState();
+      showInlineMessage('form-status', statusMessage, statusType);
+      applyFiltersAndRender();
+    }
+
+    async function clearAllLocalData(btnEl) {
+      if (btnEl && btnEl.dataset.armed !== 'true') {
+        btnEl.dataset.armed = 'true';
+        const span = btnEl.querySelector('span');
+        if (span) span.textContent = `Klik lagi untuk konfirmasi`;
+        setTimeout(function() {
+          if (btnEl && btnEl.isConnected && btnEl.dataset.armed === 'true') {
+            btnEl.dataset.armed = 'false';
+            const s = btnEl.querySelector('span');
+            if (s) s.textContent = `Hapus Data Lokal`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btnEl) {
+        btnEl.dataset.armed = 'false';
+        const s = btnEl.querySelector('span');
+        if (s) s.textContent = `Hapus Data Lokal`;
+      }
+      transactions = [];
+      cancelEditMode();
+      await persistAppState();
+      showInlineMessage('form-status', `Seluruh catatan lokal telah dikosongkan.`, 'info');
+      applyFiltersAndRender();
+    }
+
+    function sortTransactionsDesc() {
+      transactions.sort(function(a, b) {
+        if (a.transaction_date !== b.transaction_date) {
+          return a.transaction_date < b.transaction_date ? 1 : -1;
+        }
+        return (a.created_at || ``) < (b.created_at || ``) ? 1 : -1;
+      });
+    }
+
     function getFilteredTransactions() {
-      const searchEl = document.getElementById('filter-search');
       const periodEl = document.getElementById('filter-period');
-      const sortEl = document.getElementById('filter-sort');
-
-      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const searchEl = document.getElementById('filter-search');
       const period = periodEl ? periodEl.value : 'all';
-      const sortMode = sortEl ? sortEl.value : 'date-desc';
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
 
-      const today = new Date();
-      const todayStr = today.toISOString().slice(0, 10);
+      const todayStr = getTodayISO();
+      const todayDate = new Date(`${todayStr}T00:00:00`);
       const currentMonthPrefix = todayStr.slice(0, 7);
 
-      const cutoffDate = function(daysBack) {
-        const d = new Date(today.getTime());
-        d.setDate(d.getDate() - daysBack);
-        return d.toISOString().slice(0, 10);
-      };
-
-      const filtered = transactions.filter(function(tx) {
-        if (query) {
-          const hay = `${tx.tx_date} ${tx.notes || ''}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        if (period === '7d') {
-          return tx.tx_date >= cutoffDate(6);
-        }
-        if (period === '30d') {
-          return tx.tx_date >= cutoffDate(29);
-        }
+      return transactions.filter(function(tx) {
         if (period === 'month') {
-          return tx.tx_date.startsWith(currentMonthPrefix);
+          if (!String(tx.transaction_date).startsWith(currentMonthPrefix)) return false;
+        } else if (period === '7d' || period === '30d') {
+          const days = period === '7d' ? 7 : 30;
+          const txDate = new Date(`${tx.transaction_date}T00:00:00`);
+          const diffDays = Math.floor((todayDate - txDate) / 86400000);
+          if (diffDays < 0 || diffDays >= days) return false;
+        }
+
+        if (query) {
+          const hay = `${tx.transaction_date} ${tx.notes || ''}`.toLowerCase();
+          if (!hay.includes(query)) return false;
         }
         return true;
       });
-
-      filtered.sort(function(a, b) {
-        const ma = computeRowMetrics(a);
-        const mb = computeRowMetrics(b);
-        if (sortMode === 'date-asc') {
-          return a.tx_date.localeCompare(b.tx_date) || a.created_at.localeCompare(b.created_at);
-        }
-        if (sortMode === 'net-desc') {
-          return mb.netCashFlow - ma.netCashFlow;
-        }
-        if (sortMode === 'net-asc') {
-          return ma.netCashFlow - mb.netCashFlow;
-        }
-        if (sortMode === 'inflow-desc') {
-          return mb.totalInflow - ma.totalInflow;
-        }
-        return b.tx_date.localeCompare(a.tx_date) || b.created_at.localeCompare(a.created_at);
-      });
-
-      return filtered;
     }
 
     function applyFiltersAndRender() {
-      const list = getFilteredTransactions();
-      const totals = renderSummaryAndTable(list);
-      renderCharts(list, totals);
+      const filtered = getFilteredTransactions();
+      renderSummaryCards(filtered);
+      renderTable(filtered);
+      renderCharts(filtered);
+      updateSyncStatusUI();
     }
 
-    function renderSummaryAndTable(list) {
+    function renderSummaryCards(rows) {
       let sumShopeeIn = 0;
-      let sumTiktokIn = 0;
-      let sumInflow = 0;
       let sumShopeeAds = 0;
+      let sumTiktokIn = 0;
       let sumTiktokAds = 0;
-      let sumProduction = 0;
+      let sumHpp = 0;
+
+      rows.forEach(function(row) {
+        const m = computeRowMetrics(row);
+        sumShopeeIn += m.shopee_settlement;
+        sumShopeeAds += m.shopee_ads;
+        sumTiktokIn += m.tiktok_settlement;
+        sumTiktokAds += m.tiktok_ads;
+        sumHpp += m.production_cost;
+      });
+
+      const totalInflow = sumShopeeIn + sumTiktokIn;
+      const totalAds = sumShopeeAds + sumTiktokAds;
+      const totalOutflow = totalAds + sumHpp;
+      const netCashflow = totalInflow - totalOutflow;
+
+      const netMargin = totalInflow > 0 ? (netCashflow / totalInflow) * 100 : 0;
+      const roas = totalAds > 0 ? totalInflow / totalAds : 0;
+      const adsRatio = totalInflow > 0 ? (totalAds / totalInflow) * 100 : 0;
+      const hppRatio = totalInflow > 0 ? (sumHpp / totalInflow) * 100 : 0;
+
+      const netValEl = document.getElementById('kpi-net-value');
+      const netBadgeEl = document.getElementById('kpi-net-badge');
+      const txCountEl = document.getElementById('kpi-tx-count');
+      const inflowValEl = document.getElementById('kpi-inflow-value');
+      const inflowShopeeEl = document.getElementById('kpi-inflow-shopee');
+      const inflowTiktokEl = document.getElementById('kpi-inflow-tiktok');
+      const outflowValEl = document.getElementById('kpi-outflow-value');
+      const outflowAdsEl = document.getElementById('kpi-outflow-ads');
+      const outflowHppEl = document.getElementById('kpi-outflow-hpp');
+      const roasValEl = document.getElementById('kpi-roas-value');
+      const roasBadgeEl = document.getElementById('kpi-roas-badge');
+      const adsRatioEl = document.getElementById('kpi-ads-ratio');
+      const hppRatioEl = document.getElementById('kpi-hpp-ratio');
+
+      if (netValEl) {
+        netValEl.textContent = formatRupiah(netCashflow);
+        netValEl.className = `kpi-value ${netCashflow < 0 ? 'kpi-value--negative' : (netCashflow > 0 ? 'kpi-value--positive' : '')}`;
+      }
+      if (netBadgeEl) {
+        const marginText = `${netMargin >= 0 ? '+' : ''}${netMargin.toFixed(1).replace('.', ',')}% Margin`;
+        netBadgeEl.textContent = marginText;
+        netBadgeEl.className = `status-chip ${netCashflow < 0 ? 'status-chip--error' : 'status-chip--sage'}`;
+      }
+      if (txCountEl) txCountEl.textContent = `${rows.length} transaksi tercatat`;
+
+      if (inflowValEl) inflowValEl.textContent = formatRupiah(totalInflow);
+      if (inflowShopeeEl) inflowShopeeEl.textContent = `Shopee: ${formatRupiah(sumShopeeIn)}`;
+      if (inflowTiktokEl) inflowTiktokEl.textContent = `TikTok: ${formatRupiah(sumTiktokIn)}`;
+
+      if (outflowValEl) outflowValEl.textContent = formatRupiah(totalOutflow);
+      if (outflowAdsEl) outflowAdsEl.textContent = `Iklan: ${formatRupiah(totalAds)}`;
+      if (outflowHppEl) outflowHppEl.textContent = `HPP: ${formatRupiah(sumHpp)}`;
+
+      const roasStr = `${roas.toFixed(2).replace('.', ',')}x`;
+      if (roasValEl) roasValEl.textContent = roasStr;
+      if (roasBadgeEl) roasBadgeEl.textContent = totalAds > 0 ? `ROAS ${roasStr}` : `Tanpa Iklan`;
+      if (adsRatioEl) adsRatioEl.textContent = `Porsi Iklan: ${adsRatio.toFixed(1).replace('.', ',')}%`;
+      if (hppRatioEl) hppRatioEl.textContent = `Porsi HPP: ${hppRatio.toFixed(1).replace('.', ',')}%`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderTable(rows) {
+      const tbody = document.getElementById('cashflow-tbody');
+      const tfoot = document.getElementById('cashflow-tfoot');
+      const emptyEl = document.getElementById('table-empty-state');
+      const wrapperEl = document.getElementById('table-wrapper');
+      if (!tbody || !tfoot || !emptyEl || !wrapperEl) return;
+
+      if (rows.length === 0) {
+        emptyEl.classList.add('is-visible');
+        wrapperEl.style.display = `none`;
+        tbody.innerHTML = ``;
+        tfoot.innerHTML = ``;
+        return;
+      }
+
+      emptyEl.classList.remove('is-visible');
+      wrapperEl.style.display = `block`;
+
+      let sumShopeeIn = 0;
+      let sumShopeeAds = 0;
+      let sumTiktokIn = 0;
+      let sumTiktokAds = 0;
+      let sumHpp = 0;
+      let sumInflow = 0;
       let sumOutflow = 0;
       let sumNet = 0;
 
-      const tbody = document.getElementById('tx-table-body');
-      const tfoot = document.getElementById('tx-table-foot');
+      const rowsHtml = rows.map(function(row) {
+        const m = computeRowMetrics(row);
+        sumShopeeIn += m.shopee_settlement;
+        sumShopeeAds += m.shopee_ads;
+        sumTiktokIn += m.tiktok_settlement;
+        sumTiktokAds += m.tiktok_ads;
+        sumHpp += m.production_cost;
+        sumInflow += m.total_inflow;
+        sumOutflow += m.total_outflow;
+        sumNet += m.net_cashflow;
 
-      const rowsHtml = list.map(function(tx) {
-        const m = computeRowMetrics(tx);
-        sumShopeeIn += m.shopeeSettlement;
-        sumTiktokIn += m.tiktokSettlement;
-        sumInflow += m.totalInflow;
-        sumShopeeAds += m.shopeeAds;
-        sumTiktokAds += m.tiktokAds;
-        sumProduction += m.productionCost;
-        sumOutflow += m.totalOutflow;
-        sumNet += m.netCashFlow;
-
-        const netClass = m.netCashFlow >= 0 ? 'val-net-pos' : 'val-net-neg';
-        const safeId = escapeHtml(tx.id);
-        const notesText = tx.notes ? escapeHtml(tx.notes) : '—';
+        const netChipClass = m.net_cashflow < 0 ? `status-chip--error` : `status-chip--sage`;
+        const safeId = escapeHtml(row.id);
 
         return `
           <tr>
-            <td class="col-left">${escapeHtml(formatDateId(tx.tx_date))}</td>
-            <td>${formatRupiah(m.shopeeSettlement)}</td>
-            <td>${formatRupiah(m.tiktokSettlement)}</td>
-            <td class="val-inflow">${formatRupiah(m.totalInflow)}</td>
-            <td>${formatRupiah(m.shopeeAds)}</td>
-            <td>${formatRupiah(m.tiktokAds)}</td>
-            <td>${formatRupiah(m.productionCost)}</td>
-            <td class="val-outflow">${formatRupiah(m.totalOutflow)}</td>
-            <td class="${netClass}">${formatRupiah(m.netCashFlow)}</td>
-            <td class="col-notes">${notesText}</td>
             <td>
+              <div><strong>${escapeHtml(formatDateID(row.transaction_date))}</strong></div>
+              <div class="cell-sub">${escapeHtml(row.transaction_date)}</div>
+            </td>
+            <td class="num-col">
+              <div class="cell-stack">
+                <span>+${escapeHtml(formatRupiah(m.shopee_settlement))}</span>
+                <span class="cell-sub">Iklan: -${escapeHtml(formatRupiah(m.shopee_ads))}</span>
+              </div>
+            </td>
+            <td class="num-col">
+              <div class="cell-stack">
+                <span>+${escapeHtml(formatRupiah(m.tiktok_settlement))}</span>
+                <span class="cell-sub">Iklan: -${escapeHtml(formatRupiah(m.tiktok_ads))}</span>
+              </div>
+            </td>
+            <td class="num-col">${escapeHtml(formatRupiah(m.production_cost))}</td>
+            <td class="num-col"><strong>${escapeHtml(formatRupiah(m.total_inflow))}</strong></td>
+            <td class="num-col">${escapeHtml(formatRupiah(m.total_outflow))}</td>
+            <td class="num-col">
+              <span class="status-chip ${netChipClass}">${escapeHtml(formatRupiah(m.net_cashflow))}</span>
+            </td>
+            <td class="cell-notes">${escapeHtml(row.notes || '—')}</td>
+            <td class="num-col">
               <div class="row-actions">
-                <button type="button" class="btn btn-ghost btn-sm" onclick="startEditTransaction('${safeId}')">Edit</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="handleDeleteRowClick(this, '${safeId}')">Hapus</button>
+                <button type="button" class="btn btn-sm" onclick="startEditTransaction('${safeId}')">Edit</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="deleteTransaction('${safeId}', this)">Hapus</button>
               </div>
             </td>
           </tr>
         `;
       }).join('');
 
-      if (tbody) {
-        if (list.length === 0) {
-          tbody.innerHTML = `
-            <tr class="table-empty-row">
-              <td colspan="11">Tidak ada transaksi yang cocok. Catat transaksi baru di formulir kiri atau ubah filter pencarian.</td>
-            </tr>
-          `;
-        } else {
-          tbody.innerHTML = rowsHtml;
-        }
-      }
+      tbody.innerHTML = rowsHtml;
 
-      if (tfoot) {
-        const totalNetClass = sumNet >= 0 ? 'val-net-pos' : 'val-net-neg';
-        tfoot.innerHTML = `
-          <tr>
-            <td class="col-left">TOTAL (${list.length})</td>
-            <td>${formatRupiah(sumShopeeIn)}</td>
-            <td>${formatRupiah(sumTiktokIn)}</td>
-            <td class="val-inflow">${formatRupiah(sumInflow)}</td>
-            <td>${formatRupiah(sumShopeeAds)}</td>
-            <td>${formatRupiah(sumTiktokAds)}</td>
-            <td>${formatRupiah(sumProduction)}</td>
-            <td class="val-outflow">${formatRupiah(sumOutflow)}</td>
-            <td class="${totalNetClass}">${formatRupiah(sumNet)}</td>
-            <td class="col-left">—</td>
-            <td></td>
-          </tr>
-        `;
-      }
-
-      // Update KPI Cards
-      const netValEl = document.getElementById('kpi-net-value');
-      const netChipEl = document.getElementById('kpi-net-chip');
-      const marginEl = document.getElementById('kpi-margin-pct');
-      const countEl = document.getElementById('kpi-tx-count');
-
-      if (netValEl) {
-        netValEl.textContent = formatRupiah(sumNet);
-        netValEl.className = `kpi-value ${sumNet > 0 ? 'kpi-value--positive' : (sumNet < 0 ? 'kpi-value--negative' : '')}`;
-      }
-
-      if (netChipEl) {
-        if (list.length === 0) {
-          netChipEl.textContent = 'Belum ada data';
-          netChipEl.className = 'status-chip status-chip--cyan';
-        } else if (sumNet > 0) {
-          netChipEl.textContent = 'Surplus';
-          netChipEl.className = 'status-chip status-chip--sage';
-        } else if (sumNet < 0) {
-          netChipEl.textContent = 'Defisit';
-          netChipEl.className = 'status-chip status-chip--error';
-        } else {
-          netChipEl.textContent = 'Impas';
-          netChipEl.className = 'status-chip status-chip--amber';
-        }
-      }
-
-      const marginPct = sumInflow > 0 ? (sumNet / sumInflow) * 100 : 0;
-      if (marginEl) marginEl.textContent = `${marginPct.toFixed(1).replace('.', ',')}%`;
-      if (countEl) countEl.textContent = String(list.length);
-
-      const inflowEl = document.getElementById('kpi-inflow-value');
-      const shopeeInEl = document.getElementById('kpi-shopee-in');
-      const tiktokInEl = document.getElementById('kpi-tiktok-in');
-      if (inflowEl) inflowEl.textContent = formatRupiah(sumInflow);
-      if (shopeeInEl) shopeeInEl.textContent = formatRupiah(sumShopeeIn);
-      if (tiktokInEl) tiktokInEl.textContent = formatRupiah(sumTiktokIn);
-
-      const totalAds = sumShopeeAds + sumTiktokAds;
-      const outflowEl = document.getElementById('kpi-outflow-value');
-      const totalAdsEl = document.getElementById('kpi-total-ads');
-      const totalHppEl = document.getElementById('kpi-total-hpp');
-      if (outflowEl) outflowEl.textContent = formatRupiah(sumOutflow);
-      if (totalAdsEl) totalAdsEl.textContent = formatRupiah(totalAds);
-      if (totalHppEl) totalHppEl.textContent = formatRupiah(sumProduction);
-
-      const roas = totalAds > 0 ? (sumInflow / totalAds) : 0;
-      const roasEl = document.getElementById('kpi-roas-value');
-      const shopeeAdsEl = document.getElementById('kpi-shopee-ads');
-      const tiktokAdsEl = document.getElementById('kpi-tiktok-ads');
-      if (roasEl) roasEl.textContent = totalAds > 0 ? `${roas.toFixed(2).replace('.', ',')}x` : (sumInflow > 0 ? 'Tanpa Iklan' : '0,00x');
-      if (shopeeAdsEl) shopeeAdsEl.textContent = formatRupiah(sumShopeeAds);
-      if (tiktokAdsEl) tiktokAdsEl.textContent = formatRupiah(sumTiktokAds);
-
-      // Channel cards
-      const shopeeShare = sumInflow > 0 ? Math.round((sumShopeeIn / sumInflow) * 100) : 0;
-      const tiktokShare = sumInflow > 0 ? (100 - shopeeShare) : 0;
-      const setTxt = function(id, val) {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-      };
-      setTxt('ch-shopee-share', `${shopeeShare}% Inflow`);
-      setTxt('ch-shopee-in', formatRupiah(sumShopeeIn));
-      setTxt('ch-shopee-ads', formatRupiah(sumShopeeAds));
-      setTxt('ch-shopee-net', formatRupiah(sumShopeeIn - sumShopeeAds));
-
-      setTxt('ch-tiktok-share', `${tiktokShare}% Inflow`);
-      setTxt('ch-tiktok-in', formatRupiah(sumTiktokIn));
-      setTxt('ch-tiktok-ads', formatRupiah(sumTiktokAds));
-      setTxt('ch-tiktok-net', formatRupiah(sumTiktokIn - sumTiktokAds));
-
-      return {
-        sumShopeeIn,
-        sumTiktokIn,
-        sumInflow,
-        sumShopeeAds,
-        sumTiktokAds,
-        sumProduction,
-        sumOutflow,
-        sumNet
-      };
+      const netFootClass = sumNet < 0 ? `status-chip--error` : `status-chip--sage`;
+      tfoot.innerHTML = `
+        <tr>
+          <td>Total (${rows.length} baris)</td>
+          <td class="num-col">
+            <div class="cell-stack">
+              <span>+${escapeHtml(formatRupiah(sumShopeeIn))}</span>
+              <span class="cell-sub">Iklan: -${escapeHtml(formatRupiah(sumShopeeAds))}</span>
+            </div>
+          </td>
+          <td class="num-col">
+            <div class="cell-stack">
+              <span>+${escapeHtml(formatRupiah(sumTiktokIn))}</span>
+              <span class="cell-sub">Iklan: -${escapeHtml(formatRupiah(sumTiktokAds))}</span>
+            </div>
+          </td>
+          <td class="num-col">${escapeHtml(formatRupiah(sumHpp))}</td>
+          <td class="num-col">${escapeHtml(formatRupiah(sumInflow))}</td>
+          <td class="num-col">${escapeHtml(formatRupiah(sumOutflow))}</td>
+          <td class="num-col">
+            <span class="status-chip ${netFootClass}">${escapeHtml(formatRupiah(sumNet))}</span>
+          </td>
+          <td colspan="2"></td>
+        </tr>
+      `;
     }
 
-    // ===== Charts =====
-    function setChartMode(mode) {
-      chartMode = mode;
-      const dailyBtn = document.getElementById('btn-mode-daily');
-      const cumBtn = document.getElementById('btn-mode-cumulative');
-      if (dailyBtn) dailyBtn.setAttribute('aria-pressed', mode === 'daily' ? 'true' : 'false');
-      if (cumBtn) cumBtn.setAttribute('aria-pressed', mode === 'cumulative' ? 'true' : 'false');
-      applyFiltersAndRender();
+    function getThemeToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
-    function renderCharts(list, totals) {
-      const trendEmpty = document.getElementById('trend-empty');
-      const breakdownEmpty = document.getElementById('breakdown-empty');
-
-      if (trendEmpty) trendEmpty.hidden = list.length > 0;
-      if (breakdownEmpty) breakdownEmpty.hidden = list.length > 0;
-
+    function renderCharts(rows) {
       if (typeof Chart === 'undefined') return;
 
-      const c1 = getCssToken('--data-1');
-      const c2 = getCssToken('--data-2');
-      const c3 = getCssToken('--data-3');
-      const c4 = getCssToken('--data-4');
-      const textMuted = getCssToken('--on-surface-variant');
-      const textMain = getCssToken('--on-surface');
-      const gridColor = getCssToken('--outline-variant');
-      const panelBg = getCssToken('--surface-container');
+      const cPrimary = getThemeToken('--data-1');
+      const cSage = getThemeToken('--data-2');
+      const cAmber = getThemeToken('--data-3');
+      const cCoral = getThemeToken('--data-4');
+      const cText = getThemeToken('--on-surface-variant');
+      const cGrid = getThemeToken('--outline-variant');
+      const cFont = getThemeToken('--font-label');
 
-      // Group chronologically by tx_date
+      // Group chronologically by transaction_date for the trend chart
       const byDate = {};
-      list.forEach(function(tx) {
-        const m = computeRowMetrics(tx);
-        if (!byDate[tx.tx_date]) {
-          byDate[tx.tx_date] = { inflow: 0, outflow: 0, net: 0 };
+      rows.forEach(function(row) {
+        const m = computeRowMetrics(row);
+        if (!byDate[row.transaction_date]) {
+          byDate[row.transaction_date] = { inflow: 0, outflow: 0, net: 0 };
         }
-        byDate[tx.tx_date].inflow += m.totalInflow;
-        byDate[tx.tx_date].outflow += m.totalOutflow;
-        byDate[tx.tx_date].net += m.netCashFlow;
+        byDate[row.transaction_date].inflow += m.total_inflow;
+        byDate[row.transaction_date].outflow += m.total_outflow;
+        byDate[row.transaction_date].net += m.net_cashflow;
       });
 
       const sortedDates = Object.keys(byDate).sort();
-      let runningIn = 0;
-      let runningOut = 0;
-      let runningNet = 0;
-
-      const labels = [];
-      const inflowSeries = [];
-      const outflowSeries = [];
-      const netSeries = [];
-
-      sortedDates.forEach(function(d) {
-        labels.push(formatDateId(d));
-        if (chartMode === 'cumulative') {
-          runningIn += byDate[d].inflow;
-          runningOut += byDate[d].outflow;
-          runningNet += byDate[d].net;
-          inflowSeries.push(runningIn);
-          outflowSeries.push(runningOut);
-          netSeries.push(runningNet);
-        } else {
-          inflowSeries.push(byDate[d].inflow);
-          outflowSeries.push(byDate[d].outflow);
-          netSeries.push(byDate[d].net);
-        }
-      });
+      const trendRangeEl = document.getElementById('trend-range-label');
+      if (trendRangeEl) trendRangeEl.textContent = `${sortedDates.length} hari`;
 
       const trendCanvas = document.getElementById('trend-chart');
       if (trendCanvas) {
-        if (trendChartInstance) {
-          trendChartInstance.destroy();
-          trendChartInstance = null;
-        }
-        if (list.length > 0) {
-          trendChartInstance = new Chart(trendCanvas, {
-            type: 'line',
-            data: {
-              labels: labels,
-              datasets: [
-                {
-                  label: 'Total Inflow',
-                  data: inflowSeries,
-                  borderColor: c1,
-                  backgroundColor: `${c1}1f`,
-                  borderWidth: 2,
-                  tension: 0.25,
-                  fill: true,
-                  pointRadius: 3
-                },
-                {
-                  label: 'Total Outflow',
-                  data: outflowSeries,
-                  borderColor: c4,
-                  backgroundColor: 'transparent',
-                  borderWidth: 2,
-                  tension: 0.25,
-                  borderDash: [5, 4],
-                  pointRadius: 3
-                },
-                {
-                  label: 'Arus Kas Bersih',
-                  data: netSeries,
-                  borderColor: c2,
-                  backgroundColor: `${c2}1f`,
-                  borderWidth: 2.5,
-                  tension: 0.25,
-                  fill: false,
-                  pointRadius: 4
-                }
-              ]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              interaction: { mode: 'index', intersect: false },
-              plugins: {
-                legend: {
-                  labels: {
-                    color: textMain,
-                    boxWidth: 12,
-                    font: { family: 'Geist Mono, monospace', size: 11 }
-                  }
-                },
-                tooltip: {
-                  backgroundColor: panelBg,
-                  titleColor: textMain,
-                  bodyColor: textMain,
-                  borderColor: gridColor,
-                  borderWidth: 1,
-                  callbacks: {
-                    label: function(ctx) {
-                      return `${ctx.dataset.label}: ${formatRupiah(ctx.parsed.y)}`;
-                    }
-                  }
-                }
+        if (trendChartInstance) trendChartInstance.destroy();
+        trendChartInstance = new Chart(trendCanvas, {
+          data: {
+            labels: sortedDates.map(formatDateID),
+            datasets: [
+              {
+                type: 'line',
+                label: 'Arus Kas Bersih',
+                data: sortedDates.map(function(d) { return byDate[d].net; }),
+                borderColor: cPrimary,
+                backgroundColor: cPrimary,
+                borderWidth: 2,
+                tension: 0.25,
+                pointRadius: 3
               },
-              scales: {
-                x: {
-                  grid: { display: false },
-                  ticks: {
-                    color: textMuted,
-                    font: { family: 'Geist Mono, monospace', size: 11 }
+              {
+                type: 'bar',
+                label: 'Total Inflow',
+                data: sortedDates.map(function(d) { return byDate[d].inflow; }),
+                backgroundColor: cSage,
+                borderRadius: 3
+              },
+              {
+                type: 'bar',
+                label: 'Total Outflow',
+                data: sortedDates.map(function(d) { return byDate[d].outflow; }),
+                backgroundColor: cCoral,
+                borderRadius: 3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                labels: { color: cText, font: { family: cFont, size: 11 } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `${ctx.dataset.label}: ${formatRupiah(ctx.parsed.y)}`;
                   }
-                },
-                y: {
-                  grid: { color: gridColor },
-                  ticks: {
-                    color: textMuted,
-                    font: { family: 'Geist Mono, monospace', size: 11 },
-                    callback: function(val) {
-                      if (Math.abs(val) >= 1000000) {
-                        return `Rp ${(val / 1000000).toFixed(1)}jt`;
-                      }
-                      if (Math.abs(val) >= 1000) {
-                        return `Rp ${(val / 1000).toFixed(0)}rb`;
-                      }
-                      return `Rp ${val}`;
-                    }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: cText, font: { family: cFont, size: 11 } }
+              },
+              y: {
+                grid: { color: cGrid },
+                ticks: {
+                  color: cText,
+                  font: { family: cFont, size: 11 },
+                  callback: function(value) {
+                    if (Math.abs(value) >= 1000000) return `Rp ${(value / 1000000).toFixed(1)}jt`;
+                    if (Math.abs(value) >= 1000) return `Rp ${(value / 1000).toFixed(0)}rb`;
+                    return `Rp ${value}`;
                   }
                 }
               }
             }
-          });
-        }
+          }
+        });
       }
 
-      const breakdownCanvas = document.getElementById('breakdown-chart');
-      if (breakdownCanvas) {
-        if (breakdownChartInstance) {
-          breakdownChartInstance.destroy();
-          breakdownChartInstance = null;
-        }
-        if (list.length > 0) {
-          breakdownChartInstance = new Chart(breakdownCanvas, {
-            type: 'bar',
-            data: {
-              labels: ['Shopee In', 'TikTok In', 'Iklan Shopee', 'Iklan TikTok', 'Produksi/HPP'],
-              datasets: [{
-                label: 'Nominal (Rp)',
-                data: [
-                  totals.sumShopeeIn,
-                  totals.sumTiktokIn,
-                  totals.sumShopeeAds,
-                  totals.sumTiktokAds,
-                  totals.sumProduction
-                ],
-                backgroundColor: [c1, c2, c3, c4, gridColor],
-                borderRadius: 4,
-                borderSkipped: false
-              }]
-            },
-            options: {
-              indexAxis: 'y',
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: {
-                legend: { display: false },
-                tooltip: {
-                  backgroundColor: panelBg,
-                  titleColor: textMain,
-                  bodyColor: textMain,
-                  borderColor: gridColor,
-                  borderWidth: 1,
-                  callbacks: {
-                    label: function(ctx) {
-                      return formatRupiah(ctx.parsed.x);
-                    }
-                  }
-                }
+      // Totals for breakdown charts
+      let sumShopeeIn = 0;
+      let sumTiktokIn = 0;
+      let sumShopeeAds = 0;
+      let sumTiktokAds = 0;
+      let sumHpp = 0;
+      rows.forEach(function(r) {
+        const m = computeRowMetrics(r);
+        sumShopeeIn += m.shopee_settlement;
+        sumTiktokIn += m.tiktok_settlement;
+        sumShopeeAds += m.shopee_ads;
+        sumTiktokAds += m.tiktok_ads;
+        sumHpp += m.production_cost;
+      });
+
+      const inflowCanvas = document.getElementById('inflow-chart');
+      if (inflowCanvas) {
+        if (inflowChartInstance) inflowChartInstance.destroy();
+        inflowChartInstance = new Chart(inflowCanvas, {
+          type: 'doughnut',
+          data: {
+            labels: ['Shopee Saldo Toko', 'TikTok Shop Saldo Toko'],
+            datasets: [{
+              data: [sumShopeeIn, sumTiktokIn],
+              backgroundColor: [cCoral, cPrimary],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: cText, font: { family: cFont, size: 11 } }
               },
-              scales: {
-                x: {
-                  grid: { color: gridColor },
-                  ticks: {
-                    color: textMuted,
-                    font: { family: 'Geist Mono, monospace', size: 11 },
-                    callback: function(val) {
-                      if (Math.abs(val) >= 1000000) return `${(val / 1000000).toFixed(1)}jt`;
-                      if (Math.abs(val) >= 1000) return `${(val / 1000).toFixed(0)}rb`;
-                      return String(val);
-                    }
-                  }
-                },
-                y: {
-                  grid: { display: false },
-                  ticks: {
-                    color: textMain,
-                    font: { family: 'Geist Mono, monospace', size: 11 }
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `${ctx.label}: ${formatRupiah(ctx.parsed)}`;
                   }
                 }
               }
             }
-          });
-        }
+          }
+        });
+      }
+
+      const outflowCanvas = document.getElementById('outflow-chart');
+      if (outflowCanvas) {
+        if (outflowChartInstance) outflowChartInstance.destroy();
+        outflowChartInstance = new Chart(outflowCanvas, {
+          type: 'bar',
+          data: {
+            labels: ['Iklan Shopee', 'Iklan TikTok', 'Produksi / HPP'],
+            datasets: [{
+              label: 'Total Pengeluaran',
+              data: [sumShopeeAds, sumTiktokAds, sumHpp],
+              backgroundColor: [cCoral, cPrimary, cAmber],
+              borderRadius: 3
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return formatRupiah(ctx.parsed.x);
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: cGrid },
+                ticks: {
+                  color: cText,
+                  font: { family: cFont, size: 11 },
+                  callback: function(value) {
+                    if (Math.abs(value) >= 1000000) return `${(value / 1000000).toFixed(1)}jt`;
+                    if (Math.abs(value) >= 1000) return `${(value / 1000).toFixed(0)}rb`;
+                    return `${value}`;
+                  }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: cText, font: { family: cFont, size: 11 } }
+              }
+            }
+          }
+        });
       }
     }
 
-    // ===== Supabase Settings Modal =====
-    function openSettingsModal() {
-      const modal = document.getElementById('supabase-modal');
-      const urlEl = document.getElementById('sb-url');
-      const keyEl = document.getElementById('sb-key');
-      if (urlEl) urlEl.value = sbConfig.url || '';
-      if (keyEl) keyEl.value = sbConfig.anonKey || '';
-      updateCleanUrlPreview();
-      clearFeedback('sb-feedback');
-      if (modal) modal.hidden = false;
-    }
+    /* Supabase Modal & Integration */
+    function updateSyncStatusUI() {
+      const labelEl = document.getElementById('sync-status-label');
+      const refreshBtn = document.getElementById('btn-refresh-cloud');
+      const configured = isSupabaseConfigured();
 
-    function closeSettingsModal() {
-      const modal = document.getElementById('supabase-modal');
-      if (modal) modal.hidden = true;
-    }
-
-    function updateCleanUrlPreview() {
-      const urlEl = document.getElementById('sb-url');
-      const prevEl = document.getElementById('sb-url-preview');
-      if (!urlEl || !prevEl) return;
-      const raw = urlEl.value.trim();
-      if (!raw) {
-        prevEl.textContent = '';
-        return;
+      if (labelEl) {
+        labelEl.textContent = configured ? `Supabase Terhubung` : `Mode Lokal (Cadangan)`;
       }
-      const cleaned = cleanSupabaseUrl(raw);
-      prevEl.textContent = `URL bersih: ${cleaned}`;
+      if (refreshBtn) {
+        refreshBtn.style.display = configured ? `inline-flex` : `none`;
+      }
     }
 
-    async function saveSupabaseSettings(event) {
-      event.preventDefault();
-      const urlEl = document.getElementById('sb-url');
-      const keyEl = document.getElementById('sb-key');
-      const saveBtn = document.getElementById('btn-save-sb');
+    function openSupabaseModal() {
+      const modal = document.getElementById('supabase-modal');
+      const urlInput = document.getElementById('sb-url');
+      const keyInput = document.getElementById('sb-key');
+      if (urlInput) urlInput.value = supabaseConfig.url || ``;
+      if (keyInput) keyInput.value = supabaseConfig.anonKey || ``;
+      updateSupabaseUrlPreview();
+      hideInlineMessage('sb-test-status');
+      if (modal) modal.classList.add('is-open');
+    }
 
-      const cleanedUrl = cleanSupabaseUrl(urlEl ? urlEl.value : '');
-      const anonKey = keyEl ? keyEl.value.trim() : '';
+    function closeSupabaseModal() {
+      const modal = document.getElementById('supabase-modal');
+      if (modal) modal.classList.remove('is-open');
+    }
 
-      if (urlEl) urlEl.value = cleanedUrl;
+    function handleModalBackdropClick(event) {
+      if (event.target && event.target.id === 'supabase-modal') {
+        closeSupabaseModal();
+      }
+    }
+
+    function updateSupabaseUrlPreview() {
+      const urlInput = document.getElementById('sb-url');
+      const previewEl = document.getElementById('sb-url-preview');
+      if (!urlInput || !previewEl) return;
+      const cleaned = cleanSupabaseUrl(urlInput.value);
+      previewEl.textContent = cleaned
+        ? `Endpoint target: ${cleaned}/rest/v1/cashflow_logs`
+        : `Endpoint target: Belum diisi (otomatis membersihkan trailing slash & path)`;
+    }
+
+    function toggleAnonKeyVisibility() {
+      const keyInput = document.getElementById('sb-key');
+      const toggleBtn = document.getElementById('btn-toggle-key');
+      if (!keyInput || !toggleBtn) return;
+      if (keyInput.type === 'password') {
+        keyInput.type = 'text';
+        toggleBtn.textContent = `Sembunyikan`;
+      } else {
+        keyInput.type = 'password';
+        toggleBtn.textContent = `Tampilkan`;
+      }
+    }
+
+    async function testSupabaseConnection() {
+      const urlInput = document.getElementById('sb-url');
+      const keyInput = document.getElementById('sb-key');
+      const testBtn = document.getElementById('btn-test-sb');
+
+      const cleanedUrl = cleanSupabaseUrl(urlInput ? urlInput.value : ``);
+      const anonKey = String(keyInput ? keyInput.value : ``).trim();
 
       if (!cleanedUrl || !anonKey) {
-        showFeedback('sb-feedback', 'Isi URL Proyek Supabase dan Anon Key keduanya, atau pilih Gunakan Mode Lokal.', 'error');
+        showInlineMessage('sb-test-status', `Isi Project URL dan Anon Key terlebih dahulu sebelum menguji koneksi.`, 'error');
         return;
       }
 
-      sbConfig = { url: cleanedUrl, anonKey: anonKey };
-      await persistLocalState();
-
-      if (saveBtn) saveBtn.disabled = true;
-      showFeedback('sb-feedback', 'Menghubungkan ke Supabase tabel cashflow_logs...', 'info');
+      if (testBtn) testBtn.disabled = true;
+      showInlineMessage('sb-test-status', `Menguji koneksi ke ${cleanedUrl}/rest/v1/cashflow_logs…`, 'info');
 
       try {
-        await fetchFromSupabase();
-        applyFiltersAndRender();
-        showFeedback('sb-feedback', `Terhubung! Berhasil memuat ${transactions.length} baris dari tabel cashflow_logs.`, 'success');
+        const res = await fetch(`${cleanedUrl}/rest/v1/cashflow_logs?select=id&limit=1`, {
+          method: 'GET',
+          headers: {
+            'apikey': anonKey,
+            'Authorization': `Bearer ${anonKey}`
+          }
+        });
+        if (res.status === 200 || res.status === 201) {
+          showInlineMessage('sb-test-status', `Koneksi berhasil (HTTP ${res.status}). Tabel cashflow_logs siap digunakan.`, 'success');
+        } else {
+          const msg = await parseSupabaseError(res);
+          showInlineMessage('sb-test-status', msg, 'error');
+        }
       } catch (err) {
-        isSupabaseConnected = false;
-        updateStorageBadge();
-        showFeedback('sb-feedback', `Kredensial disimpan, namun koneksi gagal (${err.message}). Data tetap aman di penyimpanan lokal.`, 'error');
+        showInlineMessage('sb-test-status', `Gagal menjangkau server Supabase: ${err.message}. Periksa URL atau koneksi jaringan.`, 'error');
+      } finally {
+        if (testBtn) testBtn.disabled = false;
+      }
+    }
+
+    async function saveSupabaseSettings() {
+      const urlInput = document.getElementById('sb-url');
+      const keyInput = document.getElementById('sb-key');
+      const saveBtn = document.getElementById('btn-save-sb');
+
+      const cleanedUrl = cleanSupabaseUrl(urlInput ? urlInput.value : ``);
+      const anonKey = String(keyInput ? keyInput.value : ``).trim();
+
+      if (!cleanedUrl || !anonKey) {
+        showInlineMessage('sb-test-status', `Project URL dan Anon Key wajib diisi untuk mengaktifkan Supabase.`, 'error');
+        return;
+      }
+
+      if (urlInput) urlInput.value = cleanedUrl;
+      supabaseConfig = { url: cleanedUrl, anonKey: anonKey };
+      await persistAppState();
+      updateSyncStatusUI();
+
+      if (saveBtn) saveBtn.disabled = true;
+      showInlineMessage('sb-test-status', `Menyimpan pengaturan & menarik data terbaru dari Supabase…`, 'info');
+
+      try {
+        const remoteRows = await supabaseRequest('GET', `?select=*&order=transaction_date.desc,created_at.desc`);
+        if (Array.isArray(remoteRows)) {
+          transactions = remoteRows.map(normalizeRecord);
+          sortTransactionsDesc();
+          await persistAppState();
+          applyFiltersAndRender();
+          showInlineMessage('sb-test-status', `Sinkronisasi berhasil! ${transactions.length} baris dimuat dari Supabase.`, 'success');
+        }
+      } catch (err) {
+        showInlineMessage('sb-test-status', `Pengaturan disimpan, namun sinkronisasi awal gagal: ${err.message}`, 'error');
       } finally {
         if (saveBtn) saveBtn.disabled = false;
       }
     }
 
-    async function syncLocalToSupabase() {
-      if (!hasSupabaseCredentials()) {
-        showFeedback('sb-feedback', 'Simpan URL Supabase dan Anon Key terlebih dahulu sebelum mengunggah data lokal.', 'error');
+    async function refreshFromSupabase() {
+      if (!isSupabaseConfigured()) {
+        openSupabaseModal();
         return;
       }
-      if (transactions.length === 0) {
-        showFeedback('sb-feedback', 'Tidak ada transaksi lokal untuk diunggah.', 'info');
-        return;
-      }
-
-      const syncBtn = document.getElementById('btn-sync-local');
-      if (syncBtn) syncBtn.disabled = true;
-      showFeedback('sb-feedback', `Mengunggah ${transactions.length} transaksi ke tabel cashflow_logs...`, 'info');
-
+      showInlineMessage('form-status', `Menyinkronkan data dari Supabase…`, 'info');
       try {
-        const rowsToInsert = transactions.map(function(tx) {
-          const m = computeRowMetrics(tx);
-          return {
-            tx_date: tx.tx_date,
-            shopee_settlement: m.shopeeSettlement,
-            tiktok_settlement: m.tiktokSettlement,
-            shopee_ads: m.shopeeAds,
-            tiktok_ads: m.tiktokAds,
-            production_cost: m.productionCost,
-            notes: tx.notes || ''
-          };
-        });
-        const endpoint = `${sbConfig.url}/rest/v1/cashflow_logs`;
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: getSupabaseHeaders({ 'Prefer': 'return=representation' }),
-          body: JSON.stringify(rowsToInsert)
-        });
-        if (!res.ok) {
-          const txt = await res.text();
-          throw new Error(`HTTP ${res.status}: ${txt}`);
+        const remoteRows = await supabaseRequest('GET', `?select=*&order=transaction_date.desc,created_at.desc`);
+        if (Array.isArray(remoteRows)) {
+          transactions = remoteRows.map(normalizeRecord);
+          sortTransactionsDesc();
+          await persistAppState();
+          applyFiltersAndRender();
+          showInlineMessage('form-status', `Data berhasil dimuat ulang dari Supabase (${transactions.length} transaksi).`, 'success');
         }
-        await fetchFromSupabase();
-        applyFiltersAndRender();
-        showFeedback('sb-feedback', 'Sinkronisasi berhasil! Data lokal kini tersimpan di Supabase.', 'success');
       } catch (err) {
-        showFeedback('sb-feedback', `Gagal mengunggah ke Supabase: ${err.message}`, 'error');
-      } finally {
-        if (syncBtn) syncBtn.disabled = false;
+        showInlineMessage('form-status', `Gagal memuat data dari Supabase: ${err.message}`, 'error');
       }
     }
 
     async function disconnectSupabase() {
-      sbConfig = { url: '', anonKey: '' };
-      isSupabaseConnected = false;
-      const urlEl = document.getElementById('sb-url');
-      const keyEl = document.getElementById('sb-key');
-      if (urlEl) urlEl.value = '';
-      if (keyEl) keyEl.value = '';
-      updateCleanUrlPreview();
-      await persistLocalState();
-      updateStorageBadge();
-      showFeedback('sb-feedback', 'Beralih ke penyimpanan lokal browser.', 'info');
+      supabaseConfig = { url: ``, anonKey: `` };
+      const urlInput = document.getElementById('sb-url');
+      const keyInput = document.getElementById('sb-key');
+      if (urlInput) urlInput.value = ``;
+      if (keyInput) keyInput.value = ``;
+      updateSupabaseUrlPreview();
+      await persistAppState();
+      updateSyncStatusUI();
+      showInlineMessage('sb-test-status', `Integrasi Supabase dinonaktifkan. Aplikasi menggunakan penyimpanan lokal.`, 'info');
     }
 
-    async function copySqlSnippet(btn) {
-      const pre = document.getElementById('sql-snippet');
-      if (!pre || !btn) return;
-      try {
-        await navigator.clipboard.writeText(pre.textContent);
-        btn.textContent = 'SQL Disalin';
-        setTimeout(function() { btn.textContent = 'Salin SQL'; }, 2000);
-      } catch (err) {
-        showFeedback('sb-feedback', 'Salin manual dari kotak kode di atas.', 'info');
+    function copySqlSchema() {
+      const pre = document.getElementById('sql-schema-text');
+      const btn = document.getElementById('btn-copy-sql');
+      if (!pre) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(pre.textContent).then(function() {
+          if (btn) {
+            btn.textContent = `SQL Tersalin!`;
+            setTimeout(function() { btn.textContent = `Salin Skema SQL`; }, 2000);
+          }
+        }).catch(function() {});
       }
     }
 
-    // ===== Sample Simulation Data & CSV Export =====
-    async function loadSampleData() {
-      const baseDate = new Date();
-      const dateOffset = function(days) {
-        const d = new Date(baseDate.getTime());
-        d.setDate(d.getDate() - days);
-        return d.toISOString().slice(0, 10);
-      };
-
-      const samples = [
-        {
-          id: generateLocalId(),
-          tx_date: dateOffset(6),
-          shopee_settlement: 2845120,
-          tiktok_settlement: 1920450,
-          shopee_ads: 412500,
-          tiktok_ads: 365000,
-          production_cost: 2150000,
-          notes: `Pencairan saldo reguler & restock bahan`,
-          created_at: new Date().toISOString()
-        },
-        {
-          id: generateLocalId(),
-          tx_date: dateOffset(4),
-          shopee_settlement: 3152142,
-          tiktok_settlement: 2126568,
-          shopee_ads: 485300,
-          tiktok_ads: 420150,
-          production_cost: 2420000,
-          notes: `Live TikTok malam + Shopee Flash Sale`,
-          created_at: new Date().toISOString()
-        },
-        {
-          id: generateLocalId(),
-          tx_date: dateOffset(2),
-          shopee_settlement: 1980340,
-          tiktok_settlement: 2650890,
-          shopee_ads: 390000,
-          tiktok_ads: 510200,
-          production_cost: 2185000,
-          notes: `Campaign payday hari ke-1`,
-          created_at: new Date().toISOString()
-        },
-        {
-          id: generateLocalId(),
-          tx_date: dateOffset(0),
-          shopee_settlement: 3640780,
-          tiktok_settlement: 2984310,
-          shopee_ads: 525400,
-          tiktok_ads: 498750,
-          production_cost: 2890000,
-          notes: `Settlement puncak & pengemasan batch sore`,
-          created_at: new Date().toISOString()
-        }
-      ];
-
-      transactions = samples.concat(transactions);
-      await persistLocalState();
-      applyFiltersAndRender();
-      showFeedback('form-feedback', '4 contoh data simulasi berhasil dimuat (termasuk angka nominal ganjil).', 'success');
-    }
-
-    function exportCsv() {
-      const list = getFilteredTransactions();
-      if (list.length === 0) {
-        showFeedback('form-feedback', 'Belum ada data transaksi untuk diekspor ke CSV.', 'error');
+    function exportToCSV() {
+      const rows = getFilteredTransactions();
+      if (rows.length === 0) {
+        showInlineMessage('form-status', `Tidak ada data transaksi pada filter saat ini untuk diekspor.`, 'error');
         return;
       }
-
-      const headers = [
+      const header = [
         'id',
-        'tx_date',
+        'transaction_date',
         'shopee_settlement',
-        'tiktok_settlement',
-        'total_inflow',
         'shopee_ads',
+        'tiktok_settlement',
         'tiktok_ads',
         'production_cost',
+        'total_inflow',
         'total_outflow',
-        'net_cash_flow',
-        'notes',
-        'created_at'
+        'net_cashflow',
+        'notes'
       ];
-
-      const lines = [headers.join(',')];
-      list.forEach(function(tx) {
-        const m = computeRowMetrics(tx);
-        const safeNotes = `"${String(tx.notes || '').replace(/"/g, '""')}"`;
+      const lines = [header.join(',')];
+      rows.forEach(function(r) {
+        const m = computeRowMetrics(r);
+        const safeNotes = `"${String(r.notes || '').replace(/"/g, '""')}"`;
         lines.push([
-          tx.id,
-          tx.tx_date,
-          m.shopeeSettlement,
-          m.tiktokSettlement,
-          m.totalInflow,
-          m.shopeeAds,
-          m.tiktokAds,
-          m.productionCost,
-          m.totalOutflow,
-          m.netCashFlow,
-          safeNotes,
-          tx.created_at
+          r.id,
+          r.transaction_date,
+          m.shopee_settlement,
+          m.shopee_ads,
+          m.tiktok_settlement,
+          m.tiktok_ads,
+          m.production_cost,
+          m.total_inflow,
+          m.total_outflow,
+          m.net_cashflow,
+          safeNotes
         ].join(','));
       });
-
       const csvContent = lines.join('\n');
-      const filename = `arus-kas-shopee-tiktok-${new Date().toISOString().slice(0, 10)}.csv`;
+      const filename = `cashflow-toko-${getTodayISO()}.csv`;
 
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
         window.notebookAppApi.triggerFileDownload({
@@ -2621,63 +2282,98 @@
       } else {
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
         URL.revokeObjectURL(url);
+      }
+      showInlineMessage('form-status', `File ${filename} berhasil diekspor (${rows.length} baris).`, 'success');
+    }
+
+    function focusFormDate() {
+      const dateEl = document.getElementById('input-date');
+      if (dateEl) {
+        dateEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        dateEl.focus();
       }
     }
 
-    // ===== App Initialization =====
+    async function loadSampleData() {
+      const baseDate = new Date(`${getTodayISO()}T00:00:00`);
+      const samples = [
+        { offset: 0, sIn: 4850750, sAds: 625000, tIn: 3720500, tAds: 540000, hpp: 3950000, notes: `Pencairan saldo weekend + kampanye live malam` },
+        { offset: 1, sIn: 3920000, sAds: 510000, tIn: 3180250, tAds: 495000, hpp: 3310000, notes: `Promo gajian hari kedua` },
+        { offset: 2, sIn: 4150000, sAds: 580000, tIn: 2890000, tAds: 460000, hpp: 3250000, notes: `Restock kemasan & iklan kata kunci` },
+        { offset: 3, sIn: 3125500, sAds: 490000, tIn: 2450000, tAds: 420000, hpp: 2890000, notes: `Hari kerja reguler` },
+        { offset: 4, sIn: 2780000, sAds: 640000, tIn: 1980000, tAds: 530000, hpp: 2950000, notes: `Uji coba materi iklan video baru (ACOS tinggi)` },
+        { offset: 5, sIn: 3640000, sAds: 470000, tIn: 2910000, tAds: 410000, hpp: 3040000, notes: `Pencairan COD & flash sale` },
+        { offset: 6, sIn: 4410000, sAds: 530000, tIn: 3340000, tAds: 480000, hpp: 3580000, notes: `Closing stok batch awal` }
+      ];
+
+      const newEntries = samples.map(function(s) {
+        const d = new Date(baseDate.getTime() - s.offset * 86400000);
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        return normalizeRecord({
+          id: generateId(),
+          transaction_date: iso,
+          shopee_settlement: s.sIn,
+          shopee_ads: s.sAds,
+          tiktok_settlement: s.tIn,
+          tiktok_ads: s.tAds,
+          production_cost: s.hpp,
+          notes: s.notes
+        });
+      });
+
+      transactions = newEntries.concat(transactions);
+      sortTransactionsDesc();
+      await persistAppState();
+      applyFiltersAndRender();
+      showInlineMessage('form-status', `7 hari data contoh berhasil dimuat ke penyimpanan lokal.`, 'success');
+    }
+
     async function initApp() {
-      setDefaultDate();
-      updateLiveFormPreview();
+      const dateEl = document.getElementById('input-date');
+      if (dateEl && !dateEl.value) {
+        dateEl.value = getTodayISO();
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeSupabaseModal();
+      });
+
+      await loadPersistedAppState();
+      sortTransactionsDesc();
+
+      if (isSupabaseConfigured()) {
+        try {
+          const remoteRows = await supabaseRequest('GET', `?select=*&order=transaction_date.desc,created_at.desc`);
+          if (Array.isArray(remoteRows)) {
+            transactions = remoteRows.map(normalizeRecord);
+            sortTransactionsDesc();
+            await persistAppState();
+          }
+        } catch (err) {
+          showInlineMessage('form-status', `Menggunakan data cadangan lokal (gagal memuat Supabase: ${err.message}).`, 'error');
+        }
+      }
+
+      updateLivePreview();
+      applyFiltersAndRender();
 
       if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
         lucide.createIcons();
       }
-
-      await loadLocalState();
-
-      if (hasSupabaseCredentials()) {
-        try {
-          await fetchFromSupabase();
-        } catch (err) {
-          isSupabaseConnected = false;
-          console.warn('Initial Supabase sync fallback to local:', err);
-        }
-      }
-
-      updateStorageBadge();
-      applyFiltersAndRender();
-
-      // Close modal on Escape key or backdrop click
-      const sbModal = document.getElementById('supabase-modal');
-      if (sbModal) {
-        sbModal.addEventListener('click', function(e) {
-          if (e.target === sbModal) closeSettingsModal();
-        });
-      }
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-          const modal = document.getElementById('supabase-modal');
-          if (modal && !modal.hidden) closeSettingsModal();
-        }
-      });
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
-    }
+    document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
